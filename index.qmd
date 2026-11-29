@@ -24,7 +24,7 @@ n_planted  <- nrow(scorecard)
 enrol_weeks <- as.Date(cut(participants$enrol_date[!is.na(participants$enrol_date)], "week"))
 all_weeks   <- seq(min(enrol_weeks), max(enrol_weeks), by = "week")
 week_n      <- as.integer(table(factor(as.character(enrol_weeks), levels = as.character(all_weeks))))
-stripe_col  <- scales::col_numeric(c("#2a1f3d", "#6b4c9a", "#c9b2ea"), domain = c(0, max(week_n)))(week_n)
+stripe_col  <- scales::col_numeric(c("#1a1240", "#5035FF", "#FDA4A5"), domain = c(0, max(week_n)))(week_n)
 w <- 1000 / length(week_n)
 rects <- sprintf('<rect x="%.2f" y="0" width="%.2f" height="26" fill="%s"></rect>',
                  (seq_along(week_n) - 1) * w, w + 0.6, stripe_col)

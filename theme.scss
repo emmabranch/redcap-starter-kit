@@ -4,13 +4,20 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Plum ---------- */
+/* ---------- Project colours: Violet, Flipped style ---------- */
 :root {
-  --eb-accent: #6b4c9a;
-  --eb-accent-2: #a07cc5;
-  --eb-accent-light: #c9b2ea;
-  --eb-hero-glow: rgba(160, 124, 197, 0.28);
-  --eb-hero-shade: 20, 14, 30;
+  --eb-accent: #5035FF;
+  --eb-accent-2: #FDA4A5;
+  --eb-accent-light: #AEA2FF;
+  --eb-pop: #FDA4A5;
+  --eb-hero-glow: rgba(174, 162, 255, 0.24);
+  /* Flipped style: ink hero, pop accent words, main-colour button, light stat stripes */
+  --eb-hero-shade: 17, 14, 34;
+  --eb-hero-ink: #ffffff;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-accent);
+  --eb-hero-btn-ink: #ffffff;
+  --eb-stripe: var(--eb-accent-light);
 }
 
 /* Thin dark gaps so the weekly enrolment stripes read as stripes */
@@ -24,11 +31,11 @@
 main.content:not(:has(.hero-full)) #title-block-header { margin-top: 1.5rem; }
 body:has(.hero-full) #title-block-header { display: none; }
 
-/* ---------- Stat boxes: plum shades ---------- */
-.stat-box:nth-child(1) { border-top-color: #6b4c9a; }
-.stat-box:nth-child(2) { border-top-color: #a07cc5; }
-.stat-box:nth-child(3) { border-top-color: #3f2a5e; }
-.stat-box:nth-child(4) { border-top-color: #c9b2ea; }
+/* ---------- Stat boxes: violet, pink, ink, and lilac ---------- */
+.stat-box:nth-child(1) { border-top-color: #5035FF; }
+.stat-box:nth-child(2) { border-top-color: #FDA4A5; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #AEA2FF; }
 .stat-box .num { white-space: nowrap; }  /* keeps "18 of 18" on one line */
 
 /* ---------- Notes ---------- */

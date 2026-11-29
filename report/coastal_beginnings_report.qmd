@@ -62,7 +62,7 @@ site_colours <- c(
 ink       <- eb_col$ink
 ink_soft  <- eb_col$muted
 grid_col  <- eb_col$grid
-accent    <- eb_accent()   # plum, the project accent
+accent    <- eb_accent()   # violet, the project accent
 
 theme_report <- function() theme_eb(bg = "white")
 
