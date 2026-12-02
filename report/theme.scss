@@ -6,10 +6,10 @@
 
 /* ---------- Project colours: Violet ---------- */
 :root {
-  --eb-accent: #5035FF;
-  --eb-accent-2: #FDA4A5;
-  --eb-accent-light: #AEA2FF;
-  --eb-pop: #FDA4A5;
+  --eb-accent: #C8006F;
+  --eb-accent-2: #FFD23F;
+  --eb-accent-light: #FFD23F;
+  --eb-pop: #FFD23F;
 }
 
 /* ---------- Top bar: laid out like the website's navbar ----------
@@ -26,7 +26,10 @@
 }
 
 /* ---------- "At a glance" tiles ---------- */
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 1rem 0 1.5rem; }
+/* Always a tidy grid: four across on wide screens, two by two in between, one column on phones */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 1rem 0 1.5rem; }
+@media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .tiles { grid-template-columns: 1fr; } }
 .tile { border: 2px solid #111111; border-top: 8px solid var(--eb-accent); padding: 14px 16px; background: #ffffff; box-shadow: 4px 4px 0 #111111; }
 .tile-value { font-size: 2rem; font-weight: 800; line-height: 1.1; color: #111111; letter-spacing: -0.03em; }
 .tile-label { font-size: 0.9rem; color: #3a352d; margin-top: 4px; }

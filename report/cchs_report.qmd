@@ -1,0 +1,235 @@
+---
+title: "No regular health care provider in BC"
+subtitle: "Who and where, from the Canadian Community Health Survey 2022"
+description: "A report produced by the REDCap starter kit from the CCHS 2022 public use microdata file."
+date: today
+date-format: "MMMM D, YYYY"
+author: "Emma Branch"
+output-file: index.html
+format:
+  html:
+    # light only: stops Quarto embedding extra dark-mode copies of the styles and fonts
+    theme:
+      light: [cosmo, brand, brand.scss, theme.scss]
+    include-before-body: topbar.html
+    include-in-header:
+      text: '<link rel="icon" type="image/png" href="images/favicon.png">'
+    include-after-body: footer.html
+    toc: true
+    toc-location: left
+    embed-resources: true
+    fig-width: 8
+    fig-height: 4.5
+    code-fold: true
+    code-summary: "Show the code"
+brand:
+  light: _brand.yml
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig.retina: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(tidyverse)
+library(here)
+# The report folder is its own small Quarto project, so tell here() where the
+# real project root is (one level up), otherwise it would stop at report/
+here::i_am("report/cchs_report.qmd")
+library(gt)
+library(scales)
+
+an           <- readRDS(here("data", "processed", "analysis.rds"))
+qc_issues    <- readRDS(here("data", "processed", "qc_issues.rds"))
+qc_summary   <- read_csv(here("outputs", "qc_summary.csv"), show_col_types = FALSE)
+nonresponse  <- read_csv(here("outputs", "qc_nonresponse.csv"), show_col_types = FALSE)
+respondents  <- readRDS(here("data", "processed", "respondents.rds"))
+
+source(here("R", "theme_eb.R"))
+eb_use("redcap-starter-kit")
+ink      <- eb_col$ink
+ink_soft <- eb_col$muted
+accent   <- eb_accent()
+theme_report <- function() theme_eb(bg = "white")
+
+pct  <- function(x) sprintf("%.1f%%", x)
+ci   <- function(lo, hi) sprintf("%.1f to %.1f", lo, hi)
+bc   <- filter(an$by_province, code == "59")
+can  <- filter(an$by_province, code == "CAN")
+n_bc <- sum(respondents$geogprv == "British Columbia", na.rm = TRUE)
+```
+
+::: {.callout-note}
+This report was produced by the [REDCap starter kit](https://github.com/emmabranch/redcap-starter-kit) from the Canadian Community Health Survey (CCHS) 2022 public use microdata file, after converting it into a REDCap project. Adapted from Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product.
+:::
+
+## At a glance
+
+```{r glance}
+#| results: asis
+tile <- function(value, label) {
+  glue::glue('<div class="tile"><div class="tile-value">{value}</div><div class="tile-label">{label}</div></div>')
+}
+cat('<div class="tiles">',
+    tile(format(nrow(respondents), big.mark = ","), "survey respondents across Canada"),
+    tile(format(n_bc, big.mark = ","), "respondents in British Columbia"),
+    tile(pct(bc$estimate), glue::glue("of British Columbians without a regular health care provider (95% CI {ci(bc$low, bc$high)})")),
+    tile(pct(can$estimate), "across the 10 provinces"),
+    '</div>', sep = "\n")
+```
+
+## By province
+
+```{r province}
+#| fig-height: 4.6
+prov <- an$by_province |>
+  filter(code != "60") |>
+  mutate(group = if_else(code == "CAN", "Canada (10 provinces)", group),
+         highlight = case_when(code == "59" ~ "bc", code == "CAN" ~ "canada", TRUE ~ "other"),
+         group = fct_reorder(group, estimate))
+
+canada_col <- "#1B2A6B"   # navy (the swallow), so Canada stands out from BC (magenta)
+prov_cols  <- c(bc = accent, canada = canada_col, other = ink_soft)
+# Colour and embolden the BC and Canada labels on the axis to match their points
+lab_cols  <- prov_cols[prov$highlight[match(levels(prov$group), prov$group)]]
+lab_faces <- if_else(lab_cols == ink_soft, "plain", "bold")
+
+ggplot(prov, aes(estimate, group, colour = highlight)) +
+  geom_errorbar(aes(xmin = low, xmax = high), width = 0, orientation = "y", linewidth = 1) +
+  geom_point(aes(size = highlight)) +
+  scale_size_manual(values = c(bc = 3.6, canada = 3.6, other = 2.6), guide = "none") +
+  scale_colour_manual(values = prov_cols, guide = "none") +
+  scale_x_continuous(labels = \(x) paste0(x, "%"), limits = c(0, NA)) +
+  labs(title = "People without a regular health care provider, 2022",
+       subtitle = "Population aged 12 and older. Lines show 95% confidence intervals.",
+       x = NULL, y = NULL) +
+  theme_report() +
+  theme(axis.text.y = element_text(colour = unname(lab_cols), face = lab_faces))
+```
+
+In 2022, `r pct(bc$estimate)` of British Columbians aged 12 and older had no regular health care provider (95% CI `r ci(bc$low, bc$high)`), compared with `r pct(can$estimate)` across the 10 provinces. The Canada estimate is consistent with Statistics Canada's published figure for 2022, that 86% of Canadians had a regular provider. This is a useful check that the weights and pipeline work as intended.
+
+## By health service delivery area
+
+```{r hsda}
+#| fig-height: 5.2
+hsda <- an$by_hsda |> mutate(group = fct_reorder(group, estimate))
+ggplot(hsda, aes(estimate, group)) +
+  geom_vline(xintercept = bc$estimate, linetype = "dashed", colour = ink_soft) +
+  geom_errorbar(aes(xmin = low, xmax = high), width = 0, orientation = "y", linewidth = 0.9, colour = accent) +
+  geom_point(size = 2.8, colour = accent) +
+  scale_x_continuous(labels = \(x) paste0(x, "%"), limits = c(0, NA)) +
+  labs(title = "By health service delivery area, BC",
+       subtitle = paste0("2022. Lines show 95% confidence intervals. Dashed line: BC overall (", pct(bc$estimate), ")."),
+       x = NULL, y = NULL) +
+  theme_report()
+top <- slice_max(an$by_hsda, estimate, n = 1)
+```
+
+The share varies across the province. It was highest in `r top$group` (`r pct(top$estimate)`, 95% CI `r ci(top$low, top$high)`). Each area is based on a few hundred respondents, so the confidence intervals are wide, and areas whose intervals overlap may not differ.
+
+## Who is less likely to have a regular provider
+
+```{r who}
+an$by_who |>
+  transmute(characteristic, group, estimate = estimate / 100, low = low / 100, high = high / 100,
+            respondents = n2) |>
+  gt(groupname_col = "characteristic", rowname_col = "group") |>
+  fmt_percent(c(estimate, low, high), decimals = 1) |>
+  fmt_number(respondents, decimals = 0) |>
+  cols_merge(columns = c(low, high), pattern = "{1} to {2}") |>
+  cols_label(estimate = "Without a regular provider", low = "95% CI", respondents = "Respondents") |>
+  tab_header(title = "British Columbians without a regular health care provider, 2022") |>
+  opt_row_striping(row_striping = FALSE)
+```
+
+### Adjusted comparison
+
+Age, sex, income, and immigrant status are related to each other, so the table above can't separate them. A logistic regression estimates each one while allowing for the others (`r format(an$model_n, big.mark = ",")` BC respondents with complete information).
+
+```{r model}
+#| fig-height: 4.2
+mo <- an$model_or |>
+  mutate(term = fct_rev(fct_inorder(term)),
+         significant = if_else(low > 1 | high < 1, "Interval excludes 1", "Interval includes 1"))
+ggplot(mo, aes(odds_ratio, term)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = ink_soft) +
+  geom_errorbar(aes(xmin = low, xmax = high), width = 0, orientation = "y", linewidth = 0.9, colour = accent) +
+  geom_point(aes(shape = significant), size = 2.8, colour = accent, fill = "white", stroke = 1.2) +
+  scale_shape_manual(values = c("Interval excludes 1" = 16, "Interval includes 1" = 21), name = NULL) +
+  scale_x_log10() +
+  labs(title = "Odds of having no regular health care provider, BC, 2022",
+       subtitle = "Odds ratios with 95% confidence intervals, adjusted for the other characteristics shown",
+       x = "Odds ratio (log scale)", y = NULL) +
+  theme_report() +
+  theme(legend.position = "bottom")
+or <- \(t) filter(an$model_or, str_detect(term, fixed(t)))
+n_sig <- sum(mo$significant == "Interval excludes 1")
+```
+
+`r n_sig` of the `r nrow(mo)` comparisons are statistically significant at the 5% level: their 95% confidence intervals don't include 1 (filled points). The ones that aren't (hollow points) are: `r paste(mo$term[mo$significant == "Interval includes 1"], collapse = "; ")`.
+
+- **Age** had the strongest association: adults aged 18 to 34 had about `r round(or("18 to 34")$odds_ratio, 1)` times the odds of having no regular provider as people aged 65 and older.
+- **Sex:** women had lower odds than men (odds ratio `r sprintf("%.2f", or("Female")$odds_ratio)`).
+- **Income:** households under $60,000 had about twice the odds of households with $80,000 or more.
+- **Immigrant status** showed no clear difference once age, sex, and income were taken into account (odds ratio `r sprintf("%.2f", or("Immigrant")$odds_ratio)`, 95% CI `r sprintf("%.2f to %.2f", or("Immigrant")$low, or("Immigrant")$high)`).
+
+## Related measures
+
+```{r other}
+# One row per measure, with BC and Canada side by side
+an$other_measures |>
+  mutate(area = if_else(area == "BC", "bc", "can"),
+         value = sprintf("%.1f%% (%.1f to %.1f)", estimate, low, high)) |>
+  select(measure, area, value) |>
+  pivot_wider(names_from = area, values_from = value) |>
+  gt() |>
+  cols_label(measure = "", bc = "British Columbia", can = "Canada (10 provinces)") |>
+  tab_footnote("Estimate (95% confidence interval).") |>
+  opt_row_striping(row_striping = FALSE)
+```
+
+## Data quality
+
+The data were converted into a REDCap project and run through the kit's quality checks, which are all driven by the data dictionary.
+
+```{r qc}
+qc_summary |>
+  gt() |>
+  cols_label(check = "Check", issues = "Issues found") |>
+  opt_row_striping(row_striping = FALSE)
+```
+
+Statistics Canada releases a clean file, so most checks found nothing. The one finding is real: `r sum(qc_issues$field == "hwtdgisw")` adults have no BMI category, coded as a valid skip, although the data dictionary says the variable applies to everyone aged 18 and older. The documentation doesn't explain this, so it has been raised with Statistics Canada. BMI isn't used in this analysis.
+
+The questions with the most item non-response ("Don't know", "Refusal", or "Not stated") were:
+
+```{r nonresponse}
+nonresponse |>
+  slice_max(pct_nonresponse, n = 5) |>
+  transmute(field_label, pct_nonresponse = pct_nonresponse / 100) |>
+  gt() |>
+  fmt_percent(pct_nonresponse, decimals = 1) |>
+  cols_label(field_label = "Question", pct_nonresponse = "Item non-response") |>
+  opt_row_striping(row_striping = FALSE)
+```
+
+## Methods
+
+- **Data:** Canadian Community Health Survey 2022, public use microdata file (`r format(nrow(respondents), big.mark = ",")` respondents aged 12 and older). The survey doesn't cover people living on reserves and other Indigenous settlements in the provinces, full-time members of the Canadian Forces, or the institutionalized population, together less than 3% of the target population.
+- **Outcome:** answering "Don't have a regular health care provider" to the question "Which of the following health care providers do you regularly consult with?". Respondents who didn't answer are left out of the denominator.
+- **Estimates and confidence intervals:** weighted with the survey's final weight. Variances use Statistics Canada's 1,000 bootstrap weights.
+- **Release rules:** every proportion was assessed against Statistics Canada's release rules for the 2022 CCHS (Table 10.1 of the user guide), which use the sample size and the effective sample size. All estimates in this report met the rules for release without a quality warning.
+- **Model:** weighted logistic regression for BC, with confidence intervals from refitting the model with each bootstrap weight.
+- **Code:** every step, from the raw file to this report, is in the [GitHub repository](https://github.com/emmabranch/redcap-starter-kit).
+
+## Limitations
+
+- **Self-reported** and **cross-sectional**: the survey describes 2022 and can't show change over time.
+- **2022 data.** BC's approach to primary care attachment has changed since then, so current figures may differ.
+- **Public use file.** Some variables are grouped to protect confidentiality, which limits the detail possible (for example, age is in five groups).
+- **Coverage.** People living on reserves aren't included, so these results don't describe First Nations communities on reserve.

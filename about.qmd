@@ -2,13 +2,10 @@
 title: "About the data"
 ---
 
-::: {.project-note}
-It is demonstrated on the **Coastal Beginnings Study**, a fictional pregnancy cohort. **All data are simulated. No real people are represented.**
-:::
-
 ## Data and licences
 
-- **Data:** every record in `data/` is simulated by `R/01_simulate_data.R` for the fictional Coastal Beginnings Study. `data/raw/seeded_issues.csv` lists the 18 problems planted on purpose.
+- **Data:** Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File (catalogue number 82M0013X), including the bootstrap weights file. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+- **What's published here:** summary tables only. The survey files themselves aren't stored on GitHub; the [How it works](how-it-works.qmd) page explains how to download them.
 - **Code:** MIT licence (see [`LICENSE`](https://github.com/emmabranch/redcap-starter-kit/blob/main/LICENSE)).
 
 ## About me

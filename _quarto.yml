@@ -3,13 +3,14 @@ project:
   output-dir: docs
   render:
     - index.qmd
+    - summary.qmd
     - how-it-works.qmd
     - about.qmd
   resources:
     - .nojekyll
     - images/motif.svg
     - images/report-preview.png
-    # The sample report is rendered on its own (see report/_quarto.yml),
+    # The report is rendered on its own (see report/_quarto.yml),
     # then copied into the site so it lives at /report/
     - report/index.html
 
@@ -24,10 +25,12 @@ website:
     left:
       - href: index.qmd
         text: Overview
+      - href: summary.qmd
+        text: Summary and map
       - href: how-it-works.qmd
         text: How it works
       - href: report/index.html
-        text: Sample report
+        text: Report
       - href: about.qmd
         text: About the data
     right:
@@ -35,7 +38,7 @@ website:
         href: https://github.com/emmabranch/redcap-starter-kit
         aria-label: Code on GitHub
   page-footer:
-    center: "Portfolio project by Emma Branch. The Coastal Beginnings Study is fictional. All data are simulated. No real people are represented."
+    center: "Portfolio project by Emma Branch. Adapted from Statistics Canada, Canadian Community Health Survey 2022, Public Use Microdata File. Not endorsed by Statistics Canada."
 
 format:
   html:

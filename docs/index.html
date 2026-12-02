@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A small, reusable pipeline for REDCap projects: pull the data, clean it using the project’s own data dictionary, run quality checks, and produce a polished status report automatically.">
+<meta name="description" content="A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project, pull and clean the data using the data dictionary, run quality checks, analyse it properly, and produce a report.">
 
 <title>REDCap starter kit</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2ce29b4de9f36e02393a72b17977a6e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57740ec322f064f3fb2c26767c151255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,12 +109,16 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./summary.html"> 
+<span class="menu-text">Summary and map</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./how-it-works.html"> 
 <span class="menu-text">How it works</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./report/index.html"> 
-<span class="menu-text">Sample report</span></a>
+<span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -149,63 +153,65 @@ ul.task-list li input[type="checkbox"] {
 <div class="hero-full column-screen">
 <div class="hero-bg" aria-hidden="true">
 <svg viewbox="0 0 1000 26" preserveaspectratio="none">
-<rect x="0.00" y="0" width="20.60" height="26" fill="#221757"></rect><rect x="20.00" y="0" width="20.60" height="26" fill="#302087"></rect><rect x="40.00" y="0" width="20.60" height="26" fill="#1A1240"></rect><rect x="60.00" y="0" width="20.60" height="26" fill="#302087"></rect><rect x="80.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="100.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="120.00" y="0" width="20.60" height="26" fill="#462ED5"></rect><rect x="140.00" y="0" width="20.60" height="26" fill="#221757"></rect><rect x="160.00" y="0" width="20.60" height="26" fill="#462ED5"></rect><rect x="180.00" y="0" width="20.60" height="26" fill="#462ED5"></rect><rect x="200.00" y="0" width="20.60" height="26" fill="#3725A0"></rect><rect x="220.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="240.00" y="0" width="20.60" height="26" fill="#A458E2"></rect><rect x="260.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="280.00" y="0" width="20.60" height="26" fill="#4D33F1"></rect><rect x="300.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="320.00" y="0" width="20.60" height="26" fill="#A458E2"></rect><rect x="340.00" y="0" width="20.60" height="26" fill="#CD76CB"></rect><rect x="360.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="380.00" y="0" width="20.60" height="26" fill="#BA67D7"></rect><rect x="400.00" y="0" width="20.60" height="26" fill="#3725A0"></rect><rect x="420.00" y="0" width="20.60" height="26" fill="#302087"></rect><rect x="440.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="460.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="480.00" y="0" width="20.60" height="26" fill="#3725A0"></rect><rect x="500.00" y="0" width="20.60" height="26" fill="#BA67D7"></rect><rect x="520.00" y="0" width="20.60" height="26" fill="#CD76CB"></rect><rect x="540.00" y="0" width="20.60" height="26" fill="#683CF9"></rect><rect x="560.00" y="0" width="20.60" height="26" fill="#FDA4A5"></rect><rect x="580.00" y="0" width="20.60" height="26" fill="#A458E2"></rect><rect x="600.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="620.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="640.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="660.00" y="0" width="20.60" height="26" fill="#462ED5"></rect><rect x="680.00" y="0" width="20.60" height="26" fill="#4D33F1"></rect><rect x="700.00" y="0" width="20.60" height="26" fill="#BA67D7"></rect><rect x="720.00" y="0" width="20.60" height="26" fill="#462ED5"></rect><rect x="740.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="760.00" y="0" width="20.60" height="26" fill="#8A4AEE"></rect><rect x="780.00" y="0" width="20.60" height="26" fill="#683CF9"></rect><rect x="800.00" y="0" width="20.60" height="26" fill="#302087"></rect><rect x="820.00" y="0" width="20.60" height="26" fill="#3E29BB"></rect><rect x="840.00" y="0" width="20.60" height="26" fill="#3725A0"></rect><rect x="860.00" y="0" width="20.60" height="26" fill="#221757"></rect><rect x="880.00" y="0" width="20.60" height="26" fill="#291B6E"></rect><rect x="900.00" y="0" width="20.60" height="26" fill="#302087"></rect><rect x="920.00" y="0" width="20.60" height="26" fill="#291B6E"></rect><rect x="940.00" y="0" width="20.60" height="26" fill="#221757"></rect><rect x="960.00" y="0" width="20.60" height="26" fill="#221757"></rect><rect x="980.00" y="0" width="20.60" height="26" fill="#221757"></rect>
+<rect x="0.00" y="0" width="67.27" height="26" fill="#3D0022"></rect><rect x="66.67" y="0" width="67.27" height="26" fill="#3F0023"></rect><rect x="133.33" y="0" width="67.27" height="26" fill="#490029"></rect><rect x="200.00" y="0" width="67.27" height="26" fill="#4A0029"></rect><rect x="266.67" y="0" width="67.27" height="26" fill="#55002F"></rect><rect x="333.33" y="0" width="67.27" height="26" fill="#560030"></rect><rect x="400.00" y="0" width="67.27" height="26" fill="#670039"></rect><rect x="466.67" y="0" width="67.27" height="26" fill="#670039"></rect><rect x="533.33" y="0" width="67.27" height="26" fill="#6C003C"></rect><rect x="600.00" y="0" width="67.27" height="26" fill="#6F003E"></rect><rect x="666.67" y="0" width="67.27" height="26" fill="#71003F"></rect><rect x="733.33" y="0" width="67.27" height="26" fill="#85004A"></rect><rect x="800.00" y="0" width="67.27" height="26" fill="#C2006C"></rect><rect x="866.67" y="0" width="67.27" height="26" fill="#DB5B68"></rect><rect x="933.33" y="0" width="67.27" height="26" fill="#FFD23F"></rect>
 </svg>
 </div>
 <img class="hero-motif" src="images/motif.svg" alt="">
 <div class="hero-inner">
-<p><span class="eyebrow">Portfolio project · R · REDCap · Quarto</span></p>
-<section id="redcap-starter-kit.-from-redcap-project-to-quality-checked-report." class="level1">
-<h1>REDCap starter kit. <span class="accent">From REDCap project to quality-checked report.</span></h1>
-<p>This kit pulls records from REDCap with REDCapR, uses the project’s own data dictionary to drive cleaning and labelling, runs six data quality checks, and renders a status report. It is demonstrated on a fictional pregnancy cohort with synthetic data.</p>
-<p><a href="report/index.html" class="btn btn-accent">Read the sample report</a> <a href="./how-it-works.html" class="btn btn-ghost">How it works</a> <a href="https://github.com/emmabranch/redcap-starter-kit" class="btn btn-ghost">Code on GitHub</a></p>
-<p><span class="hero-note">Background: one stripe per week of enrolment in the sample study, brighter in busier weeks.</span></p>
+<p><span class="eyebrow">Portfolio project · R · REDCap · Quarto · Statistics Canada data</span></p>
+<section id="redcap-starter-kit.-from-raw-survey-file-to-a-finding." class="level1">
+<h1>REDCap starter kit. <span class="accent">From raw survey file to a finding.</span></h1>
+<p>This kit builds a REDCap project from the Canadian Community Health Survey, pulls the data with REDCapR, uses the data dictionary to drive cleaning and quality checks, and produces a report with properly weighted survey estimates. The question it answers: who in BC has no regular health care provider?</p>
+<p><a href="./summary.html" class="btn btn-accent">See the map</a> <a href="report/index.html" class="btn btn-ghost">Read the report</a> <a href="./how-it-works.html" class="btn btn-ghost">How it works</a> <a href="https://github.com/emmabranch/redcap-starter-kit" class="btn btn-ghost">Code on GitHub</a></p>
+<p><span class="hero-note">Background: one stripe per BC health service delivery area, ordered from the lowest to the highest share of people without a regular health care provider.</span></p>
 </section>
 </div>
 </div>
+<div class="cell column-page">
 <div class="stat-row lift">
 <div class="stat-box">
-<span class="num">301</span><span class="lab">participants in the sample study, all simulated</span>
+<span class="num">67,079</span><span class="lab">survey respondents, converted into a REDCap project</span>
 </div>
 <div class="stat-box">
-<span class="num">3</span><span class="lab">study sites</span>
+<span class="num">32</span><span class="lab">fields in 6 instruments, built from Statistics Canada’s data dictionary</span>
 </div>
 <div class="stat-box">
-<span class="num">6</span><span class="lab">quality checks, most driven by the data dictionary</span>
+<span class="num">1,000</span><span class="lab">bootstrap weights behind every confidence interval</span>
 </div>
 <div class="stat-box">
-<span class="num">18 of 18</span><span class="lab">problems planted on purpose, caught by the checks</span>
+<span class="num">16.6%</span><span class="lab">of British Columbians without a regular health care provider in 2022</span>
 </div>
 </div>
-<div class="project-note">
-<p>It is demonstrated on the <strong>Coastal Beginnings Study</strong>, a fictional pregnancy cohort. <strong>All data are simulated. No real people are represented.</strong></p>
 </div>
 <section id="what-it-does" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-does">What it does</h2>
 <ol type="1">
-<li><strong>Defines a realistic REDCap project.</strong> A longitudinal data dictionary with three events, required fields, range validation, branching logic, calculated fields (BMI, gestational age, a preterm flag), cross-event references, and identifier flags on dates.</li>
-<li><strong>Pulls the data</strong> live from the REDCap API with <a href="https://ouhscbbmc.github.io/REDCapR/">REDCapR</a>, or from a local REDCap-format export when no credentials are set.</li>
-<li><strong>Cleans it using the data dictionary.</strong> Field types and labels come from the dictionary, not hard-coded rules, so the same code adapts to other projects.</li>
-<li><strong>Runs six quality checks</strong> and writes a list of issues a study coordinator can work through.</li>
-<li><strong>Renders a Quarto report</strong> with recruitment, follow-up, data quality, baseline characteristics, and outcome graphics.</li>
+<li><strong>Builds a REDCap project from real survey documentation.</strong> The data dictionary is generated from Statistics Canada’s own codebook: question wording, answer codes, missing-value codes, and branching logic translated from each question’s “universe”.</li>
+<li><strong>Converts the survey file</strong> into a REDCap import file, ready to load into a project.</li>
+<li><strong>Pulls the data</strong> from the REDCap API with <a href="https://ouhscbbmc.github.io/REDCapR/">REDCapR</a>, or from the local file when no credentials are set.</li>
+<li><strong>Cleans it using the data dictionary.</strong> Field types and labels come from the dictionary, not hard-coded rules, so the same code works on other projects.</li>
+<li><strong>Runs quality checks</strong>, also driven by the dictionary, and summarises item non-response.</li>
+<li><strong>Analyses it properly</strong>, with survey weights, bootstrap confidence intervals, Statistics Canada’s release rules, and an adjusted model.</li>
+<li><strong>Renders a report</strong> that can be emailed or opened offline.</li>
 </ol>
 </section>
-<section id="the-sample-report" class="level2">
-<h2 class="anchored" data-anchor-id="the-sample-report">The sample report</h2>
+<section id="the-report" class="level2">
+<h2 class="anchored" data-anchor-id="the-report">The report</h2>
 <div class="report-card">
-<p><img src="images/report-preview.png" class="img-fluid" alt="Preview of the Coastal Beginnings report"></p>
-<section id="coastal-beginnings-study" class="level3">
-<h3 class="anchored" data-anchor-id="coastal-beginnings-study">Coastal Beginnings Study</h3>
-<p>A data status and quality report, generated automatically from the REDCap project. It is a single self-contained file, so a study coordinator can email it or open it offline.</p>
-<p><a href="report/index.html" class="btn btn-accent">Read the sample report</a></p>
+<p><img src="images/report-preview.png" class="img-fluid" alt="Preview of the report on regular health care providers in BC"></p>
+<section id="no-regular-health-care-provider-in-bc-who-and-where" class="level3">
+<h3 class="anchored" data-anchor-id="no-regular-health-care-provider-in-bc-who-and-where">No regular health care provider in BC: who and where</h3>
+<p>Estimates by province, by BC health service delivery area, and by age, sex, income, and other characteristics, with an adjusted model and a data quality section.</p>
+<p><a href="report/index.html" class="btn btn-accent">Read the report</a></p>
 </section>
 </div>
 </section>
 <section id="whats-here" class="level2">
 <h2 class="anchored" data-anchor-id="whats-here">What’s here</h2>
 <ul>
-<li><strong><a href="./how-it-works.html">How it works</a>:</strong> the pipeline, the six quality checks, and how to use it with a real REDCap project.</li>
-<li><strong><a href="report/index.html">Sample report</a>:</strong> the report the kit produces for the fictional Coastal Beginnings Study.</li>
+<li><strong><a href="./summary.html">Summary and map</a>:</strong> the findings in plain language, with an interactive map of BC’s health service delivery areas.</li>
+<li><strong><a href="./how-it-works.html">How it works</a>:</strong> the pipeline, the quality checks, and how to use it with your own REDCap project.</li>
+<li><strong><a href="report/index.html">Report</a>:</strong> the full analysis the kit produces from the CCHS.</li>
 <li><strong><a href="./about.html">About the data</a>:</strong> where the data come from, the licences, and who made this.</li>
 </ul>
 
@@ -773,7 +779,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Portfolio project by Emma Branch. The Coastal Beginnings Study is fictional. All data are simulated. No real people are represented.</p>
+<p>Portfolio project by Emma Branch. Adapted from Statistics Canada, Canadian Community Health Survey 2022, Public Use Microdata File. Not endorsed by Statistics Canada.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

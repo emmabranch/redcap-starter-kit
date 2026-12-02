@@ -1,80 +1,91 @@
 ---
 title: "How it works"
-subtitle: "The pipeline, the quality checks, and how to use it with a real REDCap project."
+subtitle: "The pipeline, the quality checks, and how to use it with your own REDCap project."
 ---
+
+```{r}
+#| label: setup
+library(dplyr)
+library(here)
+qc_summary <- readr::read_csv(here("outputs", "qc_summary.csv"), show_col_types = FALSE)
+n_bmi <- sum(readRDS(here("data", "processed", "qc_issues.rds"))$field == "hwtdgisw")
+```
+
+## The pipeline
+
+| Step | Script | What it does |
+|---|---|---|
+| Build the REDCap project | `tools/build_cchs_dictionary.py` | Turns Statistics Canada's codebook into a REDCap data dictionary (a one-off helper, in Python) |
+| Prepare the data | `R/01_prepare_cchs.R` | Converts the survey file into a REDCap import file, blanking "valid skip" codes |
+| Pull and clean | `R/02_pull_and_clean.R` | Pulls from the REDCap API (or the local file), then types and labels every field from the dictionary |
+| Quality checks | `R/03_quality_checks.R` | Runs the checks below and summarises item non-response |
+| Analysis | `R/04_analysis.R` | Weighted estimates, bootstrap confidence intervals, release rules, and an adjusted model |
+| Report | `report/cchs_report.qmd` | A single self-contained file that can be emailed or opened offline |
+
+`run_all.R` runs everything in order.
+
+## Building the REDCap project
+
+The data dictionary covers 32 fields in six instruments: survey administration, demographics, general health, chronic conditions, health care access, and income.
+
+- **Labels** are the survey's question wording, and **choices** are Statistics Canada's answer codes.
+- **"Valid skip"** isn't a choice: in REDCap, a question that wasn't asked is simply blank. "Don't know", "Refusal", and "Not stated" are kept, as they would be on the questionnaire.
+- **Branching logic** is translated from each question's "universe", such as the module a question belongs to, an age group, or the province. Where a rule couldn't be translated (for example, rules about proxy interviews), it's recorded in the field annotation instead of guessed.
+- **Required fields:** every answerable question is marked required, so a blank where the question should have been shown is flagged.
 
 ## The quality checks
 
-| Check | What it finds | Driven by |
-|---|---|---|
-| Out of range | Values outside the allowed minimum and maximum | Data dictionary |
-| Missing required field | Required questions left blank, only where they should have been shown | Data dictionary and branching logic |
-| Branching logic violation | Values in questions that should be hidden | Data dictionary |
-| Date order | Dates across events in an impossible order | Study rules |
-| Implausible gestational age | Gestational age at birth outside 22 to 44 weeks | Study rules |
-| Possible duplicate | The same person enrolled under two record IDs | Study rules |
+All four checks are driven by the data dictionary, so they work on any REDCap project.
 
-REDCap's range checks and required fields only warn at data entry, and values stay behind when branching logic changes, so these problems are common in real projects. The simulated data has 18 problems planted on purpose, and the checks catch all 18.
+| Check | What it finds |
+|---|---|
+| Invalid code | A value that isn't one of the field's choices |
+| Out of range | Numbers or dates outside the dictionary's minimum and maximum |
+| Missing required field | Blank, although the question should have been shown |
+| Branching logic violation | A value in a question that should have been hidden |
 
-## Repository structure
+On the CCHS file, the results were:
 
+```{r}
+#| label: qc-table
+knitr::kable(qc_summary, col.names = c("Check", "Issues found"))
 ```
-redcap-starter-kit/
-├── data-dictionary/        REDCap data dictionary, events, and instrument mapping
-├── data/
-│   ├── raw/                Synthetic REDCap export and the list of planted issues
-│   └── processed/          Cleaned, typed, and labelled data
-├── R/
-│   ├── 00_functions.R      Shared helpers (dictionary parsing, branching logic, data access)
-│   ├── 01_simulate_data.R  Simulates the fictional cohort
-│   ├── 02_pull_and_clean.R Pulls and cleans the data
-│   └── 03_quality_checks.R Runs the quality checks
-├── report/                 Quarto sample report (renders on its own to report/index.html)
-├── outputs/                Issue list and summaries (CSV)
-├── images/                 Motif, browser tab icon, and report preview
-├── docs/                   Published website for GitHub Pages
-├── index.qmd, how-it-works.qmd, about.qmd   Website pages
-└── run_all.R               Runs everything in order
-```
+
+Statistics Canada releases a clean file, so most checks found nothing. The `r n_bmi` flagged records are adults with no BMI category, coded as a valid skip, although the documentation says the variable applies to everyone aged 18 and older. The documentation doesn't explain why, so it has been raised with Statistics Canada.
 
 ## How to reproduce
 
 You need R (4.3 or later), [Quarto](https://quarto.org/), and these packages:
 
 ```r
-install.packages(c("tidyverse", "REDCapR", "here", "gt", "glue", "scales",
-                   "quarto", "reactable"))
+install.packages(c("tidyverse", "REDCapR", "here", "gt", "glue", "scales", "quarto", "sf", "bcdata", "leaflet"))
 ```
 
-Then open `redcap-starter-kit.Rproj` in RStudio and run:
-
-```r
-source("run_all.R")
-```
+1. Download the **CCHS 2022 public use microdata file** (CSV) from Statistics Canada (catalogue number 82M0013X) and unzip the data files and documentation into `data/raw/cchs/`. These files are large and aren't stored on GitHub.
+2. Open `redcap-starter-kit.Rproj` in RStudio and run `source("run_all.R")`.
 
 The report is saved to `report/index.html`, and the site, with the report inside it, to `docs/`.
 
-## Using it with a real REDCap project
+## Using it with your own REDCap project
 
 1. Ask your REDCap administrator for API access to the project, and generate a token.
-2. Create a file called `.Renviron` in the project folder (it is already excluded from Git) containing:
+2. Create a file called `.Renviron` in the project folder (it's already excluded from Git) containing:
 
    ```
    REDCAP_URI=https://your-institution.ca/redcap/api/
    REDCAP_TOKEN=your-token-here
    ```
 
-3. Restart R and run `source("run_all.R")`. The simulation step is skipped and the data are pulled live.
+3. Restart R and run `source("run_all.R")`. The preparation step is skipped and the data are pulled live.
 
-The cleaning and the first three quality checks work on any project. The date rules, gestational age check, duplicate check, and report sections are specific to this study and are the parts to adapt.
+The cleaning and quality checks work on any project. The analysis and report are specific to this question and are the parts to adapt.
 
 ::: {.warning-note}
-Never commit an API token, and never publish a report built from real participant data.
+Never commit an API token, and never publish a report built from identifiable participant data.
 :::
 
 ## Limitations
 
-- Tested on simulated data only. The 18 planted problems were written alongside the checks, so catching all 18 shows the checks work as designed, not how many problems a real project will have.
-- The branching logic translator handles simple logic (`=`, `<>`, `and`, `or`, and fields in a single event). More complex REDCap logic, such as functions or cross-event references, would need extending it.
-- Checkbox fields, repeating instruments, and projects with more than one arm have not been tested.
-- The date rules, gestational age check, duplicate check, and report sections are specific to this study.
+- The branching logic translator handles `=`, `<>`, `<`, `>`, `and`, `or`, and brackets, for fields in a single event. More complex REDCap logic, such as functions or cross-event references, would need extending it.
+- Checkbox fields, repeating instruments, and longitudinal projects aren't covered by this example.
+- The dictionary builder reads the 2022 codebook's layout. Other years may need small changes.

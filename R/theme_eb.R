@@ -38,7 +38,7 @@ eb_div <- c("#A3241A", "#E08A6E", "#F3EEE3", "#8A9BEA", "#1F33B5")
 
 # Project accents, from the kit README
 eb_projects <- list(
-  "redcap-starter-kit"         = c("#5035FF", "#FDA4A5", "#AEA2FF"),
+  "redcap-starter-kit"         = c("#C8006F", "#FFD23F", "#FFD23F"),
   "bc-housing-indicators"      = c("#006C5F", "#B8B4FD", "#00C3AC"),
   "bc-fish-stock-status"       = c("#006F2E", "#E3B706", "#00C853"),
   "bc-lightstation-qc"         = c("#8A5300", "#F9AD1E", "#FA9600"),

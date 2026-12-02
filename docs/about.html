@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2ce29b4de9f36e02393a72b17977a6e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57740ec322f064f3fb2c26767c151255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,12 +108,16 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./summary.html"> 
+<span class="menu-text">Summary and map</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./how-it-works.html"> 
 <span class="menu-text">How it works</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./report/index.html"> 
-<span class="menu-text">Sample report</span></a>
+<span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./about.html" aria-current="page"> 
@@ -161,13 +165,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="project-note">
-<p>It is demonstrated on the <strong>Coastal Beginnings Study</strong>, a fictional pregnancy cohort. <strong>All data are simulated. No real people are represented.</strong></p>
-</div>
 <section id="data-and-licences" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-licences">Data and licences</h2>
 <ul>
-<li><strong>Data:</strong> every record in <code>data/</code> is simulated by <code>R/01_simulate_data.R</code> for the fictional Coastal Beginnings Study. <code>data/raw/seeded_issues.csv</code> lists the 18 problems planted on purpose.</li>
+<li><strong>Data:</strong> Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File (catalogue number 82M0013X), including the bootstrap weights file. Used under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.</li>
+<li><strong>What’s published here:</strong> summary tables only. The survey files themselves aren’t stored on GitHub; the <a href="./how-it-works.html">How it works</a> page explains how to download them.</li>
 <li><strong>Code:</strong> MIT licence (see <a href="https://github.com/emmabranch/redcap-starter-kit/blob/main/LICENSE"><code>LICENSE</code></a>).</li>
 </ul>
 </section>
@@ -740,7 +742,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Portfolio project by Emma Branch. The Coastal Beginnings Study is fictional. All data are simulated. No real people are represented.</p>
+<p>Portfolio project by Emma Branch. Adapted from Statistics Canada, Canadian Community Health Survey 2022, Public Use Microdata File. Not endorsed by Statistics Canada.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

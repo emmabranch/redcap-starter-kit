@@ -1,58 +1,59 @@
 # REDCap starter kit
 
-A small, reusable pipeline for REDCap projects: pull the data, clean it using the project's own data dictionary, run quality checks, and produce a polished status report automatically.
+A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project from the survey's documentation, pull and clean the data using the data dictionary, run quality checks, analyse it with proper survey methods, and produce a report.
 
 **Live site:** https://emmabranch.github.io/redcap-starter-kit/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
-![Preview of the Coastal Beginnings report](images/report-preview.png)
+![Preview of the report](images/report-preview.png)
 
-> It is demonstrated on the **Coastal Beginnings Study**, a fictional pregnancy cohort. **All data are simulated. No real people are represented.**
+The example uses the **Canadian Community Health Survey (CCHS) 2022** public use microdata file from Statistics Canada, and asks: **who in BC has no regular health care provider, and where?**
 
 ## What it does
 
-1. **Defines a realistic REDCap project.** A longitudinal data dictionary with three events, required fields, range validation, branching logic, calculated fields (BMI, gestational age, a preterm flag), cross-event references, and identifier flags on dates.
-2. **Pulls the data** live from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from a local REDCap-format export when no credentials are set.
-3. **Cleans it using the data dictionary.** Field types and labels come from the dictionary, not hard-coded rules, so the same code adapts to other projects.
-4. **Runs six quality checks** and writes a list of issues a study coordinator can work through.
-5. **Renders a Quarto report** with recruitment, follow-up, data quality, baseline characteristics, and outcome graphics.
+1. **Builds a REDCap data dictionary from Statistics Canada's codebook** (`tools/build_cchs_dictionary.py`): 32 fields in six instruments, with the survey's question wording, answer codes, missing-value codes, and branching logic translated from each question's "universe".
+2. **Converts the survey file into a REDCap import file** (`R/01_prepare_cchs.R`), blanking "valid skip" codes.
+3. **Pulls the data** from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from the local file when no credentials are set (`R/02_pull_and_clean.R`).
+4. **Cleans it using the data dictionary**: field types and labels come from the dictionary, so the same code works on other REDCap projects.
+5. **Runs four dictionary-driven quality checks** (invalid codes, out of range, missing required fields, branching logic violations) and summarises item non-response (`R/03_quality_checks.R`).
+6. **Analyses it with survey methods** (`R/04_analysis.R`): estimates weighted with the final weight, 95% confidence intervals from the 1,000 bootstrap weights, Statistics Canada's release rules for the 2022 CCHS (Table 10.1 of the user guide), and a weighted logistic regression for BC with bootstrap confidence intervals.
+7. **Renders a Quarto report** (`report/cchs_report.qmd`) and a plain-language summary page with an interactive map of BC's health service delivery areas (`summary.qmd`).
 
-## The quality checks
+## Results in brief
 
-| Check | What it finds | Driven by |
-|---|---|---|
-| Out of range | Values outside the allowed minimum and maximum | Data dictionary |
-| Missing required field | Required questions left blank, only where they should have been shown | Data dictionary and branching logic |
-| Branching logic violation | Values in questions that should be hidden | Data dictionary |
-| Date order | Dates across events in an impossible order | Study rules |
-| Implausible gestational age | Gestational age at birth outside 22 to 44 weeks | Study rules |
-| Possible duplicate | The same person enrolled under two record IDs | Study rules |
+- In 2022, about 17% of British Columbians aged 12 and older had no regular health care provider, compared with 14% across the 10 provinces. The Canada estimate is consistent with Statistics Canada's published figure.
+- Within BC, the share was highest in South Vancouver Island (about 31%).
+- After adjusting for the other factors, adults aged 18 to 34, men, and lower-income households were more likely to have no regular provider. Immigrant status showed no clear difference.
+- The quality checks found 32 adults with no BMI category although the documentation says the variable applies to all adults. This has been raised with Statistics Canada.
 
-REDCap's range checks and required fields only warn at data entry, and values stay behind when branching logic changes, so these problems are common in real projects. The simulated data has 18 problems planted on purpose, and the checks catch all 18.
+The report has the full results, with confidence intervals.
 
 ## Data and licences
 
-- **Data:** every record in `data/` is simulated by `R/01_simulate_data.R` for the fictional Coastal Beginnings Study. `data/raw/seeded_issues.csv` lists the 18 problems planted on purpose.
+- **Data:** Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File (82M0013X), with the bootstrap weights file. Used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+- The survey files are large and aren't stored in this repository; see How to reproduce. Only summary tables are published.
+- **Boundaries:** BC Ministry of Health, Community Health Service Area boundaries, BC Data Catalogue (Open Government Licence – British Columbia), combined into health service delivery areas.
 - **Code:** MIT licence (see [`LICENSE`](LICENSE)).
 
 ## Repository structure
 
 ```
 redcap-starter-kit/
-├── data-dictionary/        REDCap data dictionary, events, and instrument mapping
-├── data/
-│   ├── raw/                Synthetic REDCap export and the list of planted issues
-│   └── processed/          Cleaned, typed, and labelled data
+├── tools/
+│   └── build_cchs_dictionary.py  Builds the REDCap data dictionary from the CCHS codebook
+├── data-dictionary/              The REDCap data dictionary
+├── data/raw/cchs/                The CCHS files (not committed; download them)
 ├── R/
-│   ├── 00_functions.R      Shared helpers (dictionary parsing, branching logic, data access)
-│   ├── 01_simulate_data.R  Simulates the fictional cohort
-│   ├── 02_pull_and_clean.R Pulls and cleans the data
-│   └── 03_quality_checks.R Runs the quality checks
-├── report/                 Quarto sample report (renders on its own to report/index.html)
-├── outputs/                Issue list and summaries (CSV)
-├── images/                 Motif, browser tab icon, and report preview
-├── docs/                   Published website for GitHub Pages
-├── index.qmd, how-it-works.qmd, about.qmd   Website pages
-└── run_all.R               Runs everything in order
+│   ├── 00_functions.R            Shared helpers (dictionary parsing, branching logic, data access)
+│   ├── 01_prepare_cchs.R         Converts the survey file into a REDCap import file
+│   ├── 02_pull_and_clean.R       Pulls and cleans the data
+│   ├── 03_quality_checks.R       Runs the quality checks
+│   ├── 04_analysis.R             Survey analysis with bootstrap weights
+│   └── 05_map_data.R             BC health service delivery area boundaries for the map
+├── report/                       Quarto report (renders on its own to report/index.html)
+├── outputs/                      Quality check results and analysis tables (CSV)
+├── docs/                         Published website for GitHub Pages
+├── index.qmd, summary.qmd, how-it-works.qmd, about.qmd   Website pages
+└── run_all.R                     Runs everything in order
 ```
 
 ## How to reproduce
@@ -60,40 +61,41 @@ redcap-starter-kit/
 You need R (4.3 or later), [Quarto](https://quarto.org/), and these packages:
 
 ```r
-install.packages(c("tidyverse", "REDCapR", "here", "gt", "glue", "scales",
-                   "quarto", "reactable"))
+install.packages(c("tidyverse", "REDCapR", "here", "gt", "glue", "scales", "quarto",
+                   "sf", "bcdata", "leaflet"))
 ```
 
-Then open `redcap-starter-kit.Rproj` in RStudio and run:
+1. Download the **CCHS 2022 public use microdata file** (CSV) from Statistics Canada (catalogue number 82M0013X), and unzip the data files (`pumf_cchs.csv` and `cchs_escc_bsw.csv`) and the `Documentation` folder into `data/raw/cchs/`.
+2. Open `redcap-starter-kit.Rproj` in RStudio and run `source("run_all.R")`.
 
-```r
-source("run_all.R")
+To rebuild the data dictionary (for example, for another survey year), convert the codebook to text and run the helper:
+
+```bash
+pdftotext -layout data/raw/cchs/Documentation/CCHS_2022_DataDictionary_Freqs.pdf dd.txt
+python3 tools/build_cchs_dictionary.py dd.txt data-dictionary/cchs_2022_data_dictionary.csv
 ```
 
-The report is saved to `report/index.html`, and the website, with the report inside it, to `docs/`.
-
-### Using it with a real REDCap project
+### Using it with your own REDCap project
 
 1. Ask your REDCap administrator for API access to the project, and generate a token.
-2. Create a file called `.Renviron` in the project folder (it is already excluded from Git) containing:
+2. Create a file called `.Renviron` in the project folder (it's already excluded from Git) containing:
 
    ```
    REDCAP_URI=https://your-institution.ca/redcap/api/
    REDCAP_TOKEN=your-token-here
    ```
 
-3. Restart R and run `source("run_all.R")`. The simulation step is skipped and the data are pulled live.
+3. Restart R and run `source("run_all.R")`. The preparation step is skipped and the data are pulled live.
 
-The cleaning and the first three quality checks work on any project. The date rules, gestational age check, duplicate check, and report sections are specific to this study and are the parts to adapt.
+The cleaning and quality checks work on any project. The analysis and report are specific to this question.
 
-**Never commit an API token, and never publish a report built from real participant data.**
+**Never commit an API token, and never publish a report built from identifiable participant data.**
 
 ## Limitations
 
-- Tested on simulated data only. The 18 planted problems were written alongside the checks, so catching all 18 shows the checks work as designed, not how many problems a real project will have.
-- The branching logic translator handles simple logic (`=`, `<>`, `and`, `or`, and fields in a single event). More complex REDCap logic, such as functions or cross-event references, would need extending it.
-- Checkbox fields, repeating instruments, and projects with more than one arm have not been tested.
-- The date rules, gestational age check, duplicate check, and report sections are specific to this study.
+- The CCHS is self-reported and cross-sectional, and these are 2022 data.
+- The survey doesn't cover people living on reserves, so the results don't describe First Nations communities on reserve.
+- The branching logic translator handles `=`, `<>`, `<`, `>`, `and`, `or`, and brackets, for fields in a single event. Checkbox fields, repeating instruments, and longitudinal projects aren't covered by this example.
 
 ## About me
 

@@ -4,14 +4,14 @@
     "href": "about.html",
     "title": "About the data",
     "section": "",
-    "text": "It is demonstrated on the Coastal Beginnings Study, a fictional pregnancy cohort. All data are simulated. No real people are represented."
+    "text": "Data: Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File (catalogue number 82M0013X), including the bootstrap weights file. Used under the Statistics Canada Open Licence. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.\nWhat’s published here: summary tables only. The survey files themselves aren’t stored on GitHub; the How it works page explains how to download them.\nCode: MIT licence (see LICENSE)."
   },
   {
     "objectID": "about.html#data-and-licences",
     "href": "about.html#data-and-licences",
     "title": "About the data",
-    "section": "Data and licences",
-    "text": "Data and licences\n\nData: every record in data/ is simulated by R/01_simulate_data.R for the fictional Coastal Beginnings Study. data/raw/seeded_issues.csv lists the 18 problems planted on purpose.\nCode: MIT licence (see LICENSE)."
+    "section": "",
+    "text": "Data: Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File (catalogue number 82M0013X), including the bootstrap weights file. Used under the Statistics Canada Open Licence. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.\nWhat’s published here: summary tables only. The survey files themselves aren’t stored on GitHub; the How it works page explains how to download them.\nCode: MIT licence (see LICENSE)."
   },
   {
     "objectID": "about.html#about-me",
@@ -21,73 +21,115 @@
     "text": "About me\nI’m Emma Branch, an epidemiologist and data analyst in British Columbia, and a PhD candidate in Population and Public Health at the University of British Columbia. I’ve spent about 10 years working with health research data, including registry analytics, REDCap database design, data governance, and performance measurement. I mostly work in R, SAS, and SQL, and build reports and tools with Quarto, Shiny, leaflet, and Power BI. Lately I’ve been applying the same habits to environmental and ocean data, mostly because I like maps and fish.\nMore projects · LinkedIn · emma.branch@gmail.com"
   },
   {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "No regular health care provider in BC",
+    "section": "",
+    "text": "In 2022, about 1 in 6 British Columbians aged 12 and older (17%) had no regular health care provider, compared with 14% across the 10 provinces.\nIt depends a lot on where you live. The share ranged from 11% in North Shore/Coast Garibaldi to 31% in South Vancouver Island.\nYounger adults are most affected. 28% of British Columbians aged 18 to 34 had no regular provider, compared with 8% of people aged 65 and older.\nIncome matters too. After allowing for age and other factors, people in households earning under $60,000 were more likely to have no regular provider than those earning $80,000 or more (about twice the odds)."
+  },
+  {
+    "objectID": "summary.html#key-findings",
+    "href": "summary.html#key-findings",
+    "title": "No regular health care provider in BC",
+    "section": "",
+    "text": "In 2022, about 1 in 6 British Columbians aged 12 and older (17%) had no regular health care provider, compared with 14% across the 10 provinces.\nIt depends a lot on where you live. The share ranged from 11% in North Shore/Coast Garibaldi to 31% in South Vancouver Island.\nYounger adults are most affected. 28% of British Columbians aged 18 to 34 had no regular provider, compared with 8% of people aged 65 and older.\nIncome matters too. After allowing for age and other factors, people in households earning under $60,000 were more likely to have no regular provider than those earning $80,000 or more (about twice the odds)."
+  },
+  {
+    "objectID": "summary.html#map",
+    "href": "summary.html#map",
+    "title": "No regular health care provider in BC",
+    "section": "Map",
+    "text": "Map\nClick an area to see its estimate and the range it’s likely to fall in."
+  },
+  {
+    "objectID": "summary.html#all-areas",
+    "href": "summary.html#all-areas",
+    "title": "No regular health care provider in BC",
+    "section": "All areas",
+    "text": "All areas\n\n\n\n\n\n\n\n\n\n\n\nHealth service delivery area\nWithout a regular provider\n95% confidence interval\nRespondents\n\n\n\n\nSouth Vancouver Island\n31.1%\n26.2% to 36.0%\n802\n\n\nThompson/Cariboo\n23.8%\n17.1% to 30.5%\n543\n\n\nVancouver\n20.5%\n16.4% to 24.5%\n919\n\n\nOkanagan\n16.2%\n11.4% to 21.0%\n616\n\n\nFraser North\n14.7%\n10.7% to 18.7%\n928\n\n\nCentral Vancouver Island\n14.5%\n10.2% to 18.9%\n692\n\n\nFraser East\n14.3%\n10.1% to 18.5%\n601\n\n\nFraser South\n13.9%\n9.6% to 18.3%\n875\n\n\nNorth Vancouver Island\n13.9%\n9.1% to 18.7%\n480\n\n\nNorthwest/Northeast\n12.6%\n8.3% to 16.9%\n526\n\n\nKootenay-Boundary\n12.5%\n8.1% to 17.0%\n356\n\n\nNorthern Interior\n11.7%\n6.4% to 16.9%\n422\n\n\nRichmond\n11.6%\n7.4% to 15.8%\n672\n\n\nEast Kootenay\n10.8%\n5.9% to 15.6%\n467\n\n\nNorth Shore/Coast Garibaldi\n10.6%\n6.8% to 14.4%\n698"
+  },
+  {
+    "objectID": "summary.html#reading-these-numbers",
+    "href": "summary.html#reading-these-numbers",
+    "title": "No regular health care provider in BC",
+    "section": "Reading these numbers",
+    "text": "Reading these numbers\n\nThey’re survey estimates. Each area’s figure comes from a few hundred people, so the confidence interval shows the range the true value is likely to fall in. Where two areas’ intervals overlap, they may not really differ.\nThey describe 2022. BC’s approach to primary care has changed since then, so current figures may differ.\n“Regular health care provider” means a family doctor, nurse practitioner, specialist, or other provider someone regularly consults. People were asked: “Which of the following health care providers do you regularly consult with?”\nThe survey doesn’t include people living on reserves, so these figures don’t describe First Nations communities on reserve.\n\nThe full report has the methods, confidence intervals for every group, and the adjusted model.\nAdapted from Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product. Boundaries: BC Ministry of Health, Community Health Service Area boundaries, BC Data Catalogue (Open Government Licence – British Columbia)."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "REDCap starter kit. From REDCap project to quality-checked report.",
+    "title": "REDCap starter kit. From raw survey file to a finding.",
     "section": "",
-    "text": "Portfolio project · R · REDCap · Quarto\n\n\nThis kit pulls records from REDCap with REDCapR, uses the project’s own data dictionary to drive cleaning and labelling, runs six data quality checks, and renders a status report. It is demonstrated on a fictional pregnancy cohort with synthetic data.\nRead the sample report How it works Code on GitHub\nBackground: one stripe per week of enrolment in the sample study, brighter in busier weeks."
+    "text": "Portfolio project · R · REDCap · Quarto · Statistics Canada data\n\n\nThis kit builds a REDCap project from the Canadian Community Health Survey, pulls the data with REDCapR, uses the data dictionary to drive cleaning and quality checks, and produces a report with properly weighted survey estimates. The question it answers: who in BC has no regular health care provider?\nSee the map Read the report How it works Code on GitHub\nBackground: one stripe per BC health service delivery area, ordered from the lowest to the highest share of people without a regular health care provider.\n67,079survey respondents, converted into a REDCap project\n\n\n32fields in 6 instruments, built from Statistics Canada’s data dictionary\n\n\n1,000bootstrap weights behind every confidence interval\n\n\n16.6%of British Columbians without a regular health care provider in 2022"
   },
   {
     "objectID": "index.html#what-it-does",
     "href": "index.html#what-it-does",
-    "title": "REDCap starter kit. From REDCap project to quality-checked report.",
+    "title": "REDCap starter kit. From raw survey file to a finding.",
     "section": "What it does",
-    "text": "What it does\n\nDefines a realistic REDCap project. A longitudinal data dictionary with three events, required fields, range validation, branching logic, calculated fields (BMI, gestational age, a preterm flag), cross-event references, and identifier flags on dates.\nPulls the data live from the REDCap API with REDCapR, or from a local REDCap-format export when no credentials are set.\nCleans it using the data dictionary. Field types and labels come from the dictionary, not hard-coded rules, so the same code adapts to other projects.\nRuns six quality checks and writes a list of issues a study coordinator can work through.\nRenders a Quarto report with recruitment, follow-up, data quality, baseline characteristics, and outcome graphics."
+    "text": "What it does\n\nBuilds a REDCap project from real survey documentation. The data dictionary is generated from Statistics Canada’s own codebook: question wording, answer codes, missing-value codes, and branching logic translated from each question’s “universe”.\nConverts the survey file into a REDCap import file, ready to load into a project.\nPulls the data from the REDCap API with REDCapR, or from the local file when no credentials are set.\nCleans it using the data dictionary. Field types and labels come from the dictionary, not hard-coded rules, so the same code works on other projects.\nRuns quality checks, also driven by the dictionary, and summarises item non-response.\nAnalyses it properly, with survey weights, bootstrap confidence intervals, Statistics Canada’s release rules, and an adjusted model.\nRenders a report that can be emailed or opened offline."
   },
   {
-    "objectID": "index.html#the-sample-report",
-    "href": "index.html#the-sample-report",
-    "title": "REDCap starter kit. From REDCap project to quality-checked report.",
-    "section": "The sample report",
-    "text": "The sample report\n\n\n\nCoastal Beginnings Study\nA data status and quality report, generated automatically from the REDCap project. It is a single self-contained file, so a study coordinator can email it or open it offline.\nRead the sample report"
+    "objectID": "index.html#the-report",
+    "href": "index.html#the-report",
+    "title": "REDCap starter kit. From raw survey file to a finding.",
+    "section": "The report",
+    "text": "The report\n\n\n\nNo regular health care provider in BC: who and where\nEstimates by province, by BC health service delivery area, and by age, sex, income, and other characteristics, with an adjusted model and a data quality section.\nRead the report"
   },
   {
     "objectID": "index.html#whats-here",
     "href": "index.html#whats-here",
-    "title": "REDCap starter kit. From REDCap project to quality-checked report.",
+    "title": "REDCap starter kit. From raw survey file to a finding.",
     "section": "What’s here",
-    "text": "What’s here\n\nHow it works: the pipeline, the six quality checks, and how to use it with a real REDCap project.\nSample report: the report the kit produces for the fictional Coastal Beginnings Study.\nAbout the data: where the data come from, the licences, and who made this."
+    "text": "What’s here\n\nSummary and map: the findings in plain language, with an interactive map of BC’s health service delivery areas.\nHow it works: the pipeline, the quality checks, and how to use it with your own REDCap project.\nReport: the full analysis the kit produces from the CCHS.\nAbout the data: where the data come from, the licences, and who made this."
   },
   {
     "objectID": "how-it-works.html",
     "href": "how-it-works.html",
     "title": "How it works",
     "section": "",
-    "text": "Check\nWhat it finds\nDriven by\n\n\n\n\nOut of range\nValues outside the allowed minimum and maximum\nData dictionary\n\n\nMissing required field\nRequired questions left blank, only where they should have been shown\nData dictionary and branching logic\n\n\nBranching logic violation\nValues in questions that should be hidden\nData dictionary\n\n\nDate order\nDates across events in an impossible order\nStudy rules\n\n\nImplausible gestational age\nGestational age at birth outside 22 to 44 weeks\nStudy rules\n\n\nPossible duplicate\nThe same person enrolled under two record IDs\nStudy rules\n\n\n\nREDCap’s range checks and required fields only warn at data entry, and values stay behind when branching logic changes, so these problems are common in real projects. The simulated data has 18 problems planted on purpose, and the checks catch all 18."
+    "text": "Step\nScript\nWhat it does\n\n\n\n\nBuild the REDCap project\ntools/build_cchs_dictionary.py\nTurns Statistics Canada’s codebook into a REDCap data dictionary (a one-off helper, in Python)\n\n\nPrepare the data\nR/01_prepare_cchs.R\nConverts the survey file into a REDCap import file, blanking “valid skip” codes\n\n\nPull and clean\nR/02_pull_and_clean.R\nPulls from the REDCap API (or the local file), then types and labels every field from the dictionary\n\n\nQuality checks\nR/03_quality_checks.R\nRuns the checks below and summarises item non-response\n\n\nAnalysis\nR/04_analysis.R\nWeighted estimates, bootstrap confidence intervals, release rules, and an adjusted model\n\n\nReport\nreport/cchs_report.qmd\nA single self-contained file that can be emailed or opened offline\n\n\n\nrun_all.R runs everything in order."
+  },
+  {
+    "objectID": "how-it-works.html#the-pipeline",
+    "href": "how-it-works.html#the-pipeline",
+    "title": "How it works",
+    "section": "",
+    "text": "Step\nScript\nWhat it does\n\n\n\n\nBuild the REDCap project\ntools/build_cchs_dictionary.py\nTurns Statistics Canada’s codebook into a REDCap data dictionary (a one-off helper, in Python)\n\n\nPrepare the data\nR/01_prepare_cchs.R\nConverts the survey file into a REDCap import file, blanking “valid skip” codes\n\n\nPull and clean\nR/02_pull_and_clean.R\nPulls from the REDCap API (or the local file), then types and labels every field from the dictionary\n\n\nQuality checks\nR/03_quality_checks.R\nRuns the checks below and summarises item non-response\n\n\nAnalysis\nR/04_analysis.R\nWeighted estimates, bootstrap confidence intervals, release rules, and an adjusted model\n\n\nReport\nreport/cchs_report.qmd\nA single self-contained file that can be emailed or opened offline\n\n\n\nrun_all.R runs everything in order."
+  },
+  {
+    "objectID": "how-it-works.html#building-the-redcap-project",
+    "href": "how-it-works.html#building-the-redcap-project",
+    "title": "How it works",
+    "section": "Building the REDCap project",
+    "text": "Building the REDCap project\nThe data dictionary covers 32 fields in six instruments: survey administration, demographics, general health, chronic conditions, health care access, and income.\n\nLabels are the survey’s question wording, and choices are Statistics Canada’s answer codes.\n“Valid skip” isn’t a choice: in REDCap, a question that wasn’t asked is simply blank. “Don’t know”, “Refusal”, and “Not stated” are kept, as they would be on the questionnaire.\nBranching logic is translated from each question’s “universe”, such as the module a question belongs to, an age group, or the province. Where a rule couldn’t be translated (for example, rules about proxy interviews), it’s recorded in the field annotation instead of guessed.\nRequired fields: every answerable question is marked required, so a blank where the question should have been shown is flagged."
   },
   {
     "objectID": "how-it-works.html#the-quality-checks",
     "href": "how-it-works.html#the-quality-checks",
     "title": "How it works",
-    "section": "",
-    "text": "Check\nWhat it finds\nDriven by\n\n\n\n\nOut of range\nValues outside the allowed minimum and maximum\nData dictionary\n\n\nMissing required field\nRequired questions left blank, only where they should have been shown\nData dictionary and branching logic\n\n\nBranching logic violation\nValues in questions that should be hidden\nData dictionary\n\n\nDate order\nDates across events in an impossible order\nStudy rules\n\n\nImplausible gestational age\nGestational age at birth outside 22 to 44 weeks\nStudy rules\n\n\nPossible duplicate\nThe same person enrolled under two record IDs\nStudy rules\n\n\n\nREDCap’s range checks and required fields only warn at data entry, and values stay behind when branching logic changes, so these problems are common in real projects. The simulated data has 18 problems planted on purpose, and the checks catch all 18."
-  },
-  {
-    "objectID": "how-it-works.html#repository-structure",
-    "href": "how-it-works.html#repository-structure",
-    "title": "How it works",
-    "section": "Repository structure",
-    "text": "Repository structure\nredcap-starter-kit/\n├── data-dictionary/        REDCap data dictionary, events, and instrument mapping\n├── data/\n│   ├── raw/                Synthetic REDCap export and the list of planted issues\n│   └── processed/          Cleaned, typed, and labelled data\n├── R/\n│   ├── 00_functions.R      Shared helpers (dictionary parsing, branching logic, data access)\n│   ├── 01_simulate_data.R  Simulates the fictional cohort\n│   ├── 02_pull_and_clean.R Pulls and cleans the data\n│   └── 03_quality_checks.R Runs the quality checks\n├── report/                 Quarto sample report (renders on its own to report/index.html)\n├── outputs/                Issue list and summaries (CSV)\n├── images/                 Motif, browser tab icon, and report preview\n├── docs/                   Published website for GitHub Pages\n├── index.qmd, how-it-works.qmd, about.qmd   Website pages\n└── run_all.R               Runs everything in order"
+    "section": "The quality checks",
+    "text": "The quality checks\nAll four checks are driven by the data dictionary, so they work on any REDCap project.\n\n\n\n\n\n\n\nCheck\nWhat it finds\n\n\n\n\nInvalid code\nA value that isn’t one of the field’s choices\n\n\nOut of range\nNumbers or dates outside the dictionary’s minimum and maximum\n\n\nMissing required field\nBlank, although the question should have been shown\n\n\nBranching logic violation\nA value in a question that should have been hidden\n\n\n\nOn the CCHS file, the results were:\n\n\n\n\n\nCheck\nIssues found\n\n\n\n\nInvalid code\n0\n\n\nOut of range\n0\n\n\nMissing required field\n32\n\n\nBranching logic violation\n0\n\n\n\n\n\nStatistics Canada releases a clean file, so most checks found nothing. The 32 flagged records are adults with no BMI category, coded as a valid skip, although the documentation says the variable applies to everyone aged 18 and older. The documentation doesn’t explain why, so it has been raised with Statistics Canada."
   },
   {
     "objectID": "how-it-works.html#how-to-reproduce",
     "href": "how-it-works.html#how-to-reproduce",
     "title": "How it works",
     "section": "How to reproduce",
-    "text": "How to reproduce\nYou need R (4.3 or later), Quarto, and these packages:\ninstall.packages(c(\"tidyverse\", \"REDCapR\", \"here\", \"gt\", \"glue\", \"scales\",\n                   \"quarto\", \"reactable\"))\nThen open redcap-starter-kit.Rproj in RStudio and run:\nsource(\"run_all.R\")\nThe report is saved to report/index.html, and the site, with the report inside it, to docs/."
+    "text": "How to reproduce\nYou need R (4.3 or later), Quarto, and these packages:\ninstall.packages(c(\"tidyverse\", \"REDCapR\", \"here\", \"gt\", \"glue\", \"scales\", \"quarto\", \"sf\", \"bcdata\", \"leaflet\"))\n\nDownload the CCHS 2022 public use microdata file (CSV) from Statistics Canada (catalogue number 82M0013X) and unzip the data files and documentation into data/raw/cchs/. These files are large and aren’t stored on GitHub.\nOpen redcap-starter-kit.Rproj in RStudio and run source(\"run_all.R\").\n\nThe report is saved to report/index.html, and the site, with the report inside it, to docs/."
   },
   {
-    "objectID": "how-it-works.html#using-it-with-a-real-redcap-project",
-    "href": "how-it-works.html#using-it-with-a-real-redcap-project",
+    "objectID": "how-it-works.html#using-it-with-your-own-redcap-project",
+    "href": "how-it-works.html#using-it-with-your-own-redcap-project",
     "title": "How it works",
-    "section": "Using it with a real REDCap project",
-    "text": "Using it with a real REDCap project\n\nAsk your REDCap administrator for API access to the project, and generate a token.\nCreate a file called .Renviron in the project folder (it is already excluded from Git) containing:\nREDCAP_URI=https://your-institution.ca/redcap/api/\nREDCAP_TOKEN=your-token-here\nRestart R and run source(\"run_all.R\"). The simulation step is skipped and the data are pulled live.\n\nThe cleaning and the first three quality checks work on any project. The date rules, gestational age check, duplicate check, and report sections are specific to this study and are the parts to adapt.\n\nNever commit an API token, and never publish a report built from real participant data."
+    "section": "Using it with your own REDCap project",
+    "text": "Using it with your own REDCap project\n\nAsk your REDCap administrator for API access to the project, and generate a token.\nCreate a file called .Renviron in the project folder (it’s already excluded from Git) containing:\nREDCAP_URI=https://your-institution.ca/redcap/api/\nREDCAP_TOKEN=your-token-here\nRestart R and run source(\"run_all.R\"). The preparation step is skipped and the data are pulled live.\n\nThe cleaning and quality checks work on any project. The analysis and report are specific to this question and are the parts to adapt.\n\nNever commit an API token, and never publish a report built from identifiable participant data."
   },
   {
     "objectID": "how-it-works.html#limitations",
     "href": "how-it-works.html#limitations",
     "title": "How it works",
     "section": "Limitations",
-    "text": "Limitations\n\nTested on simulated data only. The 18 planted problems were written alongside the checks, so catching all 18 shows the checks work as designed, not how many problems a real project will have.\nThe branching logic translator handles simple logic (=, &lt;&gt;, and, or, and fields in a single event). More complex REDCap logic, such as functions or cross-event references, would need extending it.\nCheckbox fields, repeating instruments, and projects with more than one arm have not been tested.\nThe date rules, gestational age check, duplicate check, and report sections are specific to this study."
+    "text": "Limitations\n\nThe branching logic translator handles =, &lt;&gt;, &lt;, &gt;, and, or, and brackets, for fields in a single event. More complex REDCap logic, such as functions or cross-event references, would need extending it.\nCheckbox fields, repeating instruments, and longitudinal projects aren’t covered by this example.\nThe dictionary builder reads the 2022 codebook’s layout. Other years may need small changes."
   }
 ]

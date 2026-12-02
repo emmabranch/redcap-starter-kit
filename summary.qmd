@@ -1,0 +1,77 @@
+---
+title: "No regular health care provider in BC"
+subtitle: "A plain-language summary of the findings, with a map of BC's health service delivery areas."
+---
+
+```{r}
+#| label: setup
+library(dplyr)
+library(here)
+library(sf)
+library(leaflet)
+
+an   <- readRDS(here("data", "processed", "analysis.rds"))
+hsda <- st_read(here("outputs", "bc_hsda_no_provider.geojson"), quiet = TRUE)
+bc   <- filter(an$by_province, code == "59")
+can  <- filter(an$by_province, code == "CAN")
+top  <- slice_max(an$by_hsda, estimate, n = 1)
+low  <- slice_min(an$by_hsda, estimate, n = 1)
+young <- filter(an$by_who, characteristic == "Age", code == "2")
+old   <- filter(an$by_who, characteristic == "Age", code == "5")
+pct  <- function(x) sprintf("%.0f%%", x)
+one_in <- function(x) paste("about 1 in", round(100 / x))
+```
+
+## Key findings
+
+- **In 2022, `r one_in(bc$estimate)` British Columbians aged 12 and older (`r pct(bc$estimate)`) had no regular health care provider**, compared with `r pct(can$estimate)` across the 10 provinces.
+- **It depends a lot on where you live.** The share ranged from `r pct(low$estimate)` in `r low$group` to `r pct(top$estimate)` in `r top$group`.
+- **Younger adults are most affected.** `r pct(young$estimate)` of British Columbians aged 18 to 34 had no regular provider, compared with `r pct(old$estimate)` of people aged 65 and older.
+- **Income matters too.** After allowing for age and other factors, people in households earning under $60,000 were more likely to have no regular provider than those earning $80,000 or more (about twice the odds).
+
+## Map
+
+Click an area to see its estimate and the range it's likely to fall in.
+
+```{r}
+#| label: map
+pal <- colorBin(c("#FFF4C2", "#FFD23F", "#FF8A3D", "#C8006F", "#5C0033"),
+                domain = hsda$estimate, bins = c(0, 12, 15, 18, 24, 40))
+hsda$popup <- sprintf(
+  "<strong>%s</strong><br>%.1f%% without a regular health care provider<br>95%% confidence interval: %.1f%% to %.1f%%<br>Based on %s survey respondents",
+  hsda$area, hsda$estimate, hsda$low, hsda$high, format(hsda$n2, big.mark = ","))
+
+leaflet(hsda, width = "100%", height = "620px") |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  addPolygons(fillColor = ~pal(estimate), fillOpacity = 0.85, color = "#111111", weight = 1,
+              popup = ~popup, label = ~area,
+              highlightOptions = highlightOptions(weight = 3, bringToFront = TRUE)) |>
+  addLegend(pal = pal, values = ~estimate, position = "bottomright", opacity = 0.85,
+            title = "Without a regular<br>provider (%)",
+            labFormat = labelFormat(suffix = "%")) |>
+  fitBounds(-139, 48.3, -114, 60)
+```
+
+## All areas
+
+```{r}
+#| label: table
+an$by_hsda |>
+  arrange(desc(estimate)) |>
+  transmute(`Health service delivery area` = group,
+            `Without a regular provider` = sprintf("%.1f%%", estimate),
+            `95% confidence interval` = sprintf("%.1f%% to %.1f%%", low, high),
+            Respondents = format(n2, big.mark = ",")) |>
+  knitr::kable(align = "lrrr")
+```
+
+## Reading these numbers
+
+- **They're survey estimates.** Each area's figure comes from a few hundred people, so the confidence interval shows the range the true value is likely to fall in. Where two areas' intervals overlap, they may not really differ.
+- **They describe 2022.** BC's approach to primary care has changed since then, so current figures may differ.
+- **"Regular health care provider"** means a family doctor, nurse practitioner, specialist, or other provider someone regularly consults. People were asked: "Which of the following health care providers do you regularly consult with?"
+- **The survey doesn't include people living on reserves,** so these figures don't describe First Nations communities on reserve.
+
+The [full report](report/index.html) has the methods, confidence intervals for every group, and the adjusted model.
+
+Adapted from Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product. Boundaries: BC Ministry of Health, Community Health Service Area boundaries, BC Data Catalogue (Open Government Licence – British Columbia).

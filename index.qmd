@@ -1,6 +1,6 @@
 ---
 pagetitle: "REDCap starter kit"
-description: "A small, reusable pipeline for REDCap projects: pull the data, clean it using the project's own data dictionary, run quality checks, and produce a polished status report automatically."
+description: "A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project, pull and clean the data using the data dictionary, run quality checks, analyse it properly, and produce a report."
 ---
 
 ```{r}
@@ -8,26 +8,24 @@ description: "A small, reusable pipeline for REDCap projects: pull the data, cle
 library(dplyr)
 library(here)
 
-participants <- readRDS(here("data", "processed", "participants.rds"))
-scorecard    <- readRDS(here("data", "processed", "qc_scorecard.rds"))
-
-n_enrolled <- nrow(participants)
-n_sites    <- n_distinct(participants$site, na.rm = TRUE)
-n_caught   <- sum(scorecard$caught)
-n_planted  <- nrow(scorecard)
+an          <- readRDS(here("data", "processed", "analysis.rds"))
+dictionary  <- readRDS(here("data", "processed", "dictionary.rds"))
+respondents <- readRDS(here("data", "processed", "respondents.rds"))
+bc          <- filter(an$by_province, code == "59")
+n_forms     <- n_distinct(dictionary$form_name)
 ```
 
 ```{r}
 #| label: hero-stripes
 #| include: false
-# Hero background: one stripe per week of enrolment, brighter in busier weeks
-enrol_weeks <- as.Date(cut(participants$enrol_date[!is.na(participants$enrol_date)], "week"))
-all_weeks   <- seq(min(enrol_weeks), max(enrol_weeks), by = "week")
-week_n      <- as.integer(table(factor(as.character(enrol_weeks), levels = as.character(all_weeks))))
-stripe_col  <- scales::col_numeric(c("#1a1240", "#5035FF", "#FDA4A5"), domain = c(0, max(week_n)))(week_n)
-w <- 1000 / length(week_n)
+# Hero background: one stripe per BC health service delivery area, ordered
+# from lowest to highest share without a regular provider, brighter for higher
+h <- arrange(an$by_hsda, estimate)
+stripe_col <- scales::col_numeric(c("#3D0022", "#C8006F", "#FFD23F"),
+                                  domain = range(h$estimate))(h$estimate)
+w <- 1000 / nrow(h)
 rects <- sprintf('<rect x="%.2f" y="0" width="%.2f" height="26" fill="%s"></rect>',
-                 (seq_along(week_n) - 1) * w, w + 0.6, stripe_col)
+                 (seq_len(nrow(h)) - 1) * w, w + 0.6, stripe_col)
 stripes_html <- paste0('<div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1000 26" preserveAspectRatio="none">',
                        paste(rects, collapse = ""), '</svg></div>')
 ```
@@ -46,15 +44,15 @@ cat(stripes_html)
 
 :::: {.hero-inner}
 
-[Portfolio project · R · REDCap · Quarto]{.eyebrow}
+[Portfolio project · R · REDCap · Quarto · Statistics Canada data]{.eyebrow}
 
-# REDCap starter kit. [From REDCap project to quality-checked report.]{.accent}
+# REDCap starter kit. [From raw survey file to a finding.]{.accent}
 
-This kit pulls records from REDCap with REDCapR, uses the project's own data dictionary to drive cleaning and labelling, runs six data quality checks, and renders a status report. It is demonstrated on a fictional pregnancy cohort with synthetic data.
+This kit builds a REDCap project from the Canadian Community Health Survey, pulls the data with REDCapR, uses the data dictionary to drive cleaning and quality checks, and produces a report with properly weighted survey estimates. The question it answers: who in BC has no regular health care provider?
 
-[Read the sample report](report/index.html){.btn .btn-accent} [How it works](how-it-works.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/redcap-starter-kit){.btn .btn-ghost}
+[See the map](summary.qmd){.btn .btn-accent} [Read the report](report/index.html){.btn .btn-ghost} [How it works](how-it-works.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/redcap-starter-kit){.btn .btn-ghost}
 
-[Background: one stripe per week of enrolment in the sample study, brighter in busier weeks.]{.hero-note}
+[Background: one stripe per BC health service delivery area, ordered from the lowest to the highest share of people without a regular health care provider.]{.hero-note}
 
 ::::
 
@@ -63,42 +61,42 @@ This kit pulls records from REDCap with REDCapR, uses the project's own data dic
 ```{r}
 #| label: stats
 #| output: asis
+#| column: page
 cat(sprintf('<div class="stat-row lift">
-<div class="stat-box"><span class="num">%s</span><span class="lab">participants in the sample study, all simulated</span></div>
-<div class="stat-box"><span class="num">%s</span><span class="lab">study sites</span></div>
-<div class="stat-box"><span class="num">6</span><span class="lab">quality checks, most driven by the data dictionary</span></div>
-<div class="stat-box"><span class="num">%s of %s</span><span class="lab">problems planted on purpose, caught by the checks</span></div>
-</div>', n_enrolled, n_sites, n_caught, n_planted))
+<div class="stat-box"><span class="num">%s</span><span class="lab">survey respondents, converted into a REDCap project</span></div>
+<div class="stat-box"><span class="num">%s</span><span class="lab">fields in %s instruments, built from Statistics Canada\'s data dictionary</span></div>
+<div class="stat-box"><span class="num">1,000</span><span class="lab">bootstrap weights behind every confidence interval</span></div>
+<div class="stat-box"><span class="num">%.1f%%</span><span class="lab">of British Columbians without a regular health care provider in 2022</span></div>
+</div>', format(nrow(respondents), big.mark = ","), nrow(dictionary), n_forms, bc$estimate))
 ```
-
-::: {.project-note}
-It is demonstrated on the **Coastal Beginnings Study**, a fictional pregnancy cohort. **All data are simulated. No real people are represented.**
-:::
 
 ## What it does
 
-1. **Defines a realistic REDCap project.** A longitudinal data dictionary with three events, required fields, range validation, branching logic, calculated fields (BMI, gestational age, a preterm flag), cross-event references, and identifier flags on dates.
-2. **Pulls the data** live from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from a local REDCap-format export when no credentials are set.
-3. **Cleans it using the data dictionary.** Field types and labels come from the dictionary, not hard-coded rules, so the same code adapts to other projects.
-4. **Runs six quality checks** and writes a list of issues a study coordinator can work through.
-5. **Renders a Quarto report** with recruitment, follow-up, data quality, baseline characteristics, and outcome graphics.
+1. **Builds a REDCap project from real survey documentation.** The data dictionary is generated from Statistics Canada's own codebook: question wording, answer codes, missing-value codes, and branching logic translated from each question's "universe".
+2. **Converts the survey file** into a REDCap import file, ready to load into a project.
+3. **Pulls the data** from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from the local file when no credentials are set.
+4. **Cleans it using the data dictionary.** Field types and labels come from the dictionary, not hard-coded rules, so the same code works on other projects.
+5. **Runs quality checks**, also driven by the dictionary, and summarises item non-response.
+6. **Analyses it properly**, with survey weights, bootstrap confidence intervals, Statistics Canada's release rules, and an adjusted model.
+7. **Renders a report** that can be emailed or opened offline.
 
-## The sample report
+## The report
 
 ::: {.report-card}
-![](images/report-preview.png){fig-alt="Preview of the Coastal Beginnings report"}
+![](images/report-preview.png){fig-alt="Preview of the report on regular health care providers in BC"}
 
 ::: {}
-### Coastal Beginnings Study
+### No regular health care provider in BC: who and where
 
-A data status and quality report, generated automatically from the REDCap project. It is a single self-contained file, so a study coordinator can email it or open it offline.
+Estimates by province, by BC health service delivery area, and by age, sex, income, and other characteristics, with an adjusted model and a data quality section.
 
-[Read the sample report](report/index.html){.btn .btn-accent}
+[Read the report](report/index.html){.btn .btn-accent}
 :::
 :::
 
 ## What's here
 
-- **[How it works](how-it-works.qmd):** the pipeline, the six quality checks, and how to use it with a real REDCap project.
-- **[Sample report](report/index.html):** the report the kit produces for the fictional Coastal Beginnings Study.
+- **[Summary and map](summary.qmd):** the findings in plain language, with an interactive map of BC's health service delivery areas.
+- **[How it works](how-it-works.qmd):** the pipeline, the quality checks, and how to use it with your own REDCap project.
+- **[Report](report/index.html):** the full analysis the kit produces from the CCHS.
 - **[About the data](about.qmd):** where the data come from, the licences, and who made this.

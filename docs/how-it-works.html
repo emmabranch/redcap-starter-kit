@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-06df27c8158acedd5d263560cd4ba62e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2ce29b4de9f36e02393a72b17977a6e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-83642bc4643c86ee270143b1906dbfd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57740ec322f064f3fb2c26767c151255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5453559e908fc878d3e60c5491474ba3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,12 +143,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Overview</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./summary.html"> 
+<span class="menu-text">Summary and map</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./how-it-works.html" aria-current="page"> 
 <span class="menu-text">How it works</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./report/index.html"> 
-<span class="menu-text">Sample report</span></a>
+<span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -180,7 +184,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">How it works</h1>
-<p class="subtitle lead">The pipeline, the quality checks, and how to use it with a real REDCap project.</p>
+<p class="subtitle lead">The pipeline, the quality checks, and how to use it with your own REDCap project.</p>
 </div>
 
 
@@ -197,8 +201,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="the-quality-checks" class="level2">
-<h2 class="anchored" data-anchor-id="the-quality-checks">The quality checks</h2>
+<section id="the-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="the-pipeline">The pipeline</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -207,95 +211,152 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th>Check</th>
-<th>What it finds</th>
-<th>Driven by</th>
+<th>Step</th>
+<th>Script</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Out of range</td>
-<td>Values outside the allowed minimum and maximum</td>
-<td>Data dictionary</td>
+<td>Build the REDCap project</td>
+<td><code>tools/build_cchs_dictionary.py</code></td>
+<td>Turns Statistics Canada’s codebook into a REDCap data dictionary (a one-off helper, in Python)</td>
 </tr>
 <tr class="even">
-<td>Missing required field</td>
-<td>Required questions left blank, only where they should have been shown</td>
-<td>Data dictionary and branching logic</td>
+<td>Prepare the data</td>
+<td><code>R/01_prepare_cchs.R</code></td>
+<td>Converts the survey file into a REDCap import file, blanking “valid skip” codes</td>
 </tr>
 <tr class="odd">
-<td>Branching logic violation</td>
-<td>Values in questions that should be hidden</td>
-<td>Data dictionary</td>
+<td>Pull and clean</td>
+<td><code>R/02_pull_and_clean.R</code></td>
+<td>Pulls from the REDCap API (or the local file), then types and labels every field from the dictionary</td>
 </tr>
 <tr class="even">
-<td>Date order</td>
-<td>Dates across events in an impossible order</td>
-<td>Study rules</td>
+<td>Quality checks</td>
+<td><code>R/03_quality_checks.R</code></td>
+<td>Runs the checks below and summarises item non-response</td>
 </tr>
 <tr class="odd">
-<td>Implausible gestational age</td>
-<td>Gestational age at birth outside 22 to 44 weeks</td>
-<td>Study rules</td>
+<td>Analysis</td>
+<td><code>R/04_analysis.R</code></td>
+<td>Weighted estimates, bootstrap confidence intervals, release rules, and an adjusted model</td>
 </tr>
 <tr class="even">
-<td>Possible duplicate</td>
-<td>The same person enrolled under two record IDs</td>
-<td>Study rules</td>
+<td>Report</td>
+<td><code>report/cchs_report.qmd</code></td>
+<td>A single self-contained file that can be emailed or opened offline</td>
 </tr>
 </tbody>
 </table>
-<p>REDCap’s range checks and required fields only warn at data entry, and values stay behind when branching logic changes, so these problems are common in real projects. The simulated data has 18 problems planted on purpose, and the checks catch all 18.</p>
+<p><code>run_all.R</code> runs everything in order.</p>
 </section>
-<section id="repository-structure" class="level2">
-<h2 class="anchored" data-anchor-id="repository-structure">Repository structure</h2>
-<pre><code>redcap-starter-kit/
-├── data-dictionary/        REDCap data dictionary, events, and instrument mapping
-├── data/
-│   ├── raw/                Synthetic REDCap export and the list of planted issues
-│   └── processed/          Cleaned, typed, and labelled data
-├── R/
-│   ├── 00_functions.R      Shared helpers (dictionary parsing, branching logic, data access)
-│   ├── 01_simulate_data.R  Simulates the fictional cohort
-│   ├── 02_pull_and_clean.R Pulls and cleans the data
-│   └── 03_quality_checks.R Runs the quality checks
-├── report/                 Quarto sample report (renders on its own to report/index.html)
-├── outputs/                Issue list and summaries (CSV)
-├── images/                 Motif, browser tab icon, and report preview
-├── docs/                   Published website for GitHub Pages
-├── index.qmd, how-it-works.qmd, about.qmd   Website pages
-└── run_all.R               Runs everything in order</code></pre>
+<section id="building-the-redcap-project" class="level2">
+<h2 class="anchored" data-anchor-id="building-the-redcap-project">Building the REDCap project</h2>
+<p>The data dictionary covers 32 fields in six instruments: survey administration, demographics, general health, chronic conditions, health care access, and income.</p>
+<ul>
+<li><strong>Labels</strong> are the survey’s question wording, and <strong>choices</strong> are Statistics Canada’s answer codes.</li>
+<li><strong>“Valid skip”</strong> isn’t a choice: in REDCap, a question that wasn’t asked is simply blank. “Don’t know”, “Refusal”, and “Not stated” are kept, as they would be on the questionnaire.</li>
+<li><strong>Branching logic</strong> is translated from each question’s “universe”, such as the module a question belongs to, an age group, or the province. Where a rule couldn’t be translated (for example, rules about proxy interviews), it’s recorded in the field annotation instead of guessed.</li>
+<li><strong>Required fields:</strong> every answerable question is marked required, so a blank where the question should have been shown is flagged.</li>
+</ul>
+</section>
+<section id="the-quality-checks" class="level2">
+<h2 class="anchored" data-anchor-id="the-quality-checks">The quality checks</h2>
+<p>All four checks are driven by the data dictionary, so they work on any REDCap project.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Invalid code</td>
+<td>A value that isn’t one of the field’s choices</td>
+</tr>
+<tr class="even">
+<td>Out of range</td>
+<td>Numbers or dates outside the dictionary’s minimum and maximum</td>
+</tr>
+<tr class="odd">
+<td>Missing required field</td>
+<td>Blank, although the question should have been shown</td>
+</tr>
+<tr class="even">
+<td>Branching logic violation</td>
+<td>A value in a question that should have been hidden</td>
+</tr>
+</tbody>
+</table>
+<p>On the CCHS file, the results were:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: right;">Issues found</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Invalid code</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Out of range</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Missing required field</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Branching logic violation</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Statistics Canada releases a clean file, so most checks found nothing. The 32 flagged records are adults with no BMI category, coded as a valid skip, although the documentation says the variable applies to everyone aged 18 and older. The documentation doesn’t explain why, so it has been raised with Statistics Canada.</p>
 </section>
 <section id="how-to-reproduce" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-reproduce">How to reproduce</h2>
 <p>You need R (4.3 or later), <a href="https://quarto.org/">Quarto</a>, and these packages:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"REDCapR"</span>, <span class="st">"here"</span>, <span class="st">"gt"</span>, <span class="st">"glue"</span>, <span class="st">"scales"</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"quarto"</span>, <span class="st">"reactable"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then open <code>redcap-starter-kit.Rproj</code> in RStudio and run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"run_all.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"REDCapR"</span>, <span class="st">"here"</span>, <span class="st">"gt"</span>, <span class="st">"glue"</span>, <span class="st">"scales"</span>, <span class="st">"quarto"</span>, <span class="st">"sf"</span>, <span class="st">"bcdata"</span>, <span class="st">"leaflet"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li>Download the <strong>CCHS 2022 public use microdata file</strong> (CSV) from Statistics Canada (catalogue number 82M0013X) and unzip the data files and documentation into <code>data/raw/cchs/</code>. These files are large and aren’t stored on GitHub.</li>
+<li>Open <code>redcap-starter-kit.Rproj</code> in RStudio and run <code>source("run_all.R")</code>.</li>
+</ol>
 <p>The report is saved to <code>report/index.html</code>, and the site, with the report inside it, to <code>docs/</code>.</p>
 </section>
-<section id="using-it-with-a-real-redcap-project" class="level2">
-<h2 class="anchored" data-anchor-id="using-it-with-a-real-redcap-project">Using it with a real REDCap project</h2>
+<section id="using-it-with-your-own-redcap-project" class="level2">
+<h2 class="anchored" data-anchor-id="using-it-with-your-own-redcap-project">Using it with your own REDCap project</h2>
 <ol type="1">
 <li><p>Ask your REDCap administrator for API access to the project, and generate a token.</p></li>
-<li><p>Create a file called <code>.Renviron</code> in the project folder (it is already excluded from Git) containing:</p>
+<li><p>Create a file called <code>.Renviron</code> in the project folder (it’s already excluded from Git) containing:</p>
 <pre><code>REDCAP_URI=https://your-institution.ca/redcap/api/
 REDCAP_TOKEN=your-token-here</code></pre></li>
-<li><p>Restart R and run <code>source("run_all.R")</code>. The simulation step is skipped and the data are pulled live.</p></li>
+<li><p>Restart R and run <code>source("run_all.R")</code>. The preparation step is skipped and the data are pulled live.</p></li>
 </ol>
-<p>The cleaning and the first three quality checks work on any project. The date rules, gestational age check, duplicate check, and report sections are specific to this study and are the parts to adapt.</p>
+<p>The cleaning and quality checks work on any project. The analysis and report are specific to this question and are the parts to adapt.</p>
 <div class="warning-note">
-<p>Never commit an API token, and never publish a report built from real participant data.</p>
+<p>Never commit an API token, and never publish a report built from identifiable participant data.</p>
 </div>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
-<li>Tested on simulated data only. The 18 planted problems were written alongside the checks, so catching all 18 shows the checks work as designed, not how many problems a real project will have.</li>
-<li>The branching logic translator handles simple logic (<code>=</code>, <code>&lt;&gt;</code>, <code>and</code>, <code>or</code>, and fields in a single event). More complex REDCap logic, such as functions or cross-event references, would need extending it.</li>
-<li>Checkbox fields, repeating instruments, and projects with more than one arm have not been tested.</li>
-<li>The date rules, gestational age check, duplicate check, and report sections are specific to this study.</li>
+<li>The branching logic translator handles <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>and</code>, <code>or</code>, and brackets, for fields in a single event. More complex REDCap logic, such as functions or cross-event references, would need extending it.</li>
+<li>Checkbox fields, repeating instruments, and longitudinal projects aren’t covered by this example.</li>
+<li>The dictionary builder reads the 2022 codebook’s layout. Other years may need small changes.</li>
 </ul>
 
 
@@ -862,7 +923,7 @@ REDCAP_TOKEN=your-token-here</code></pre></li>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Portfolio project by Emma Branch. The Coastal Beginnings Study is fictional. All data are simulated. No real people are represented.</p>
+<p>Portfolio project by Emma Branch. Adapted from Statistics Canada, Canadian Community Health Survey 2022, Public Use Microdata File. Not endorsed by Statistics Canada.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

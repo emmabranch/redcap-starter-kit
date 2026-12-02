@@ -4,15 +4,15 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Violet, Flipped style ---------- */
+/* ---------- Project colours: Magenta and sunflower, Flipped style ---------- */
 :root {
-  --eb-accent: #5035FF;
-  --eb-accent-2: #FDA4A5;
-  --eb-accent-light: #AEA2FF;
-  --eb-pop: #FDA4A5;
-  --eb-hero-glow: rgba(174, 162, 255, 0.24);
+  --eb-accent: #C8006F;
+  --eb-accent-2: #FFD23F;
+  --eb-accent-light: #FFD23F;
+  --eb-pop: #FFD23F;
+  --eb-hero-glow: rgba(255, 210, 63, 0);
   /* Flipped style: ink hero, pop accent words, main-colour button, light stat stripes */
-  --eb-hero-shade: 17, 14, 34;
+  --eb-hero-shade: 17, 17, 17;
   --eb-hero-ink: #ffffff;
   --eb-hero-accent: var(--eb-pop);
   --eb-hero-btn: var(--eb-accent);
@@ -20,7 +20,13 @@
   --eb-stripe: var(--eb-accent-light);
 }
 
-/* Thin dark gaps so the weekly enrolment stripes read as stripes */
+/* Lighter overlay than the kit default, so the stripes on the right stay
+   bright (a dark overlay turns the sunflower stripes a murky brown) */
+.hero-full::before {
+  background: linear-gradient(100deg, rgba(17, 17, 17, 0.95) 0%, rgba(17, 17, 17, 0.8) 42%, rgba(17, 17, 17, 0) 78%);
+}
+
+/* Thin dark gaps so the stripes read as stripes */
 .hero-full .hero-bg rect {
   stroke: rgba(20, 14, 30, 0.9);
   stroke-width: 3px;
@@ -31,11 +37,11 @@
 main.content:not(:has(.hero-full)) #title-block-header { margin-top: 1.5rem; }
 body:has(.hero-full) #title-block-header { display: none; }
 
-/* ---------- Stat boxes: violet, pink, ink, and lilac ---------- */
-.stat-box:nth-child(1) { border-top-color: #5035FF; }
-.stat-box:nth-child(2) { border-top-color: #FDA4A5; }
+/* ---------- Stat boxes: magenta, sunflower, ink, and navy ---------- */
+.stat-box:nth-child(1) { border-top-color: #C8006F; }
+.stat-box:nth-child(2) { border-top-color: #FFD23F; }
 .stat-box:nth-child(3) { border-top-color: #111111; }
-.stat-box:nth-child(4) { border-top-color: #AEA2FF; }
+.stat-box:nth-child(4) { border-top-color: #1B2A6B; }
 .stat-box .num { white-space: nowrap; }  /* keeps "18 of 18" on one line */
 
 /* ---------- Notes ---------- */
@@ -73,5 +79,13 @@ body:has(.hero-full) #title-block-header { display: none; }
 .report-card h3 { margin-top: 0; }
 
 /* ---------- Tables ---------- */
-.table { background: #ffffff; border: 2px solid #111111; font-size: 0.95rem; }
-.table thead th { background: #F3EEE3; }
+.table { background: #F3EEE3; --bs-table-bg: #F3EEE3; border: 2px solid #111111; font-size: 0.95rem; }
+.table thead th { background: #FFD23F; border-bottom: 2px solid #111111; }   /* the project pop colour */
+/* No grey zebra stripes: paper rows with thin ink rules */
+.table > :not(caption) > * > * { --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; box-shadow: none; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: transparent; --bs-table-accent-bg: transparent; }
+.table tbody td { border-bottom: 1px solid #111111; }
+
+/* ---------- Code blocks: wrap long lines instead of scrolling ---------- */
+div.sourceCode, pre { overflow: visible !important; }
+pre code, pre.sourceCode code { white-space: pre-wrap !important; word-break: break-word; }
