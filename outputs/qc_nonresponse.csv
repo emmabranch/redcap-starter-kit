@@ -1,0 +1,31 @@
+field_name,field_label,form_name,answered,nonresponse,pct_nonresponse
+hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",general_health,63286,2836,4.5
+sdcdvfla,Visible minority flag - (D),demographics,67079,2441,3.6
+eddvh3,"Highest level of education - household, 3 levels - (D)",demographics,67079,2326,3.5
+cccdgcar,Cardiovascular condition (Heart disease or stroke) - (G),chronic_conditions,53195,1545,2.9
+sdcdvabt,Aboriginal Identity - (D),demographics,67079,1844,2.7
+incdghh,"Total Household Income - All Sources - (D, G)",income,67079,974,1.5
+incdgrca,"Distribution of household income - National level - (D, G)",income,65130,974,1.5
+incdgrpr,"Distribution of household income - Provincial level - (D, G)",income,65130,974,1.5
+sdcdgimm,"Immigrant flag - (D, G)",demographics,67079,850,1.3
+gen_20,How would you describe your sense of belonging to your local community?,general_health,67079,884,1.3
+cccdgskl,Musculoskeletal condition - (G),chronic_conditions,63318,804,1.3
+ccc_05,Do you have diabetes?,chronic_conditions,67079,837,1.2
+gen_05,"In general, how is your mental health?",general_health,67079,731,1.1
+pcndgcra,Prescription Medication - Cost related non-adherence - (G),health_care_access,48423,467,1
+ccc_80,Do you have high blood pressure?,chronic_conditions,67079,512,0.8
+dhhdghsz,Household size - Grouped,demographics,67079,497,0.7
+pcn_05,"In the past 12 months, did you have any prescriptions for medication?",health_care_access,65130,467,0.7
+rhc_05,Which of the following health care providers do you regularly consult with?,health_care_access,67079,318,0.5
+gen_10,"Thinking about the amount of stress in your life, how would you describe most of your",general_health,67079,233,0.3
+ccc_90,Have you ever been told by a health professional that your blood cholesterol was high?,chronic_conditions,67079,168,0.3
+ccc_135,Do you have a mood disorder?,chronic_conditions,67079,228,0.3
+gen_01,"In general, how is your health?",general_health,67079,51,0.1
+geogprv,Province or territory of residence of respondent - (G),survey_admin,67079,0,0
+geodghr4,"Health region - (D, G)",survey_admin,67079,0,0
+dogen,General health - Inclusion Flag - (F),survey_admin,67079,0,0
+doccc,Chronic conditions - Inclusion Flag - (F),survey_admin,67079,0,0
+dorhc,Regular health care provider - Inclusion Flag - (F),survey_admin,67079,0,0
+dopcn,Presciption cost - Inclusion Flag - (F),survey_admin,67079,0,0
+dhhgage,Age - (G),demographics,67079,0,0
+dhh_sex,Sex at birth,demographics,67079,0,0

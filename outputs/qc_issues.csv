@@ -1,21 +1,33 @@
-record_id,event,field,field_label,value,check,detail
-1006,enrolment_arm_1,cigs_per_day,Cigarettes per day on average,5,Branching logic violation,Has a value but should be hidden (shown only if [smoking] = '2')
-1018,birth_arm_1,birth_weight_g,Birth weight (grams),,Missing required field,Required field is blank
-1020,birth_arm_1,nicu_days,Days in NICU,3,Branching logic violation,Has a value but should be hidden (shown only if [nicu] = '1')
-1028,birth_arm_1,birth_weight_g,Birth weight (grams),,Missing required field,Required field is blank
-1033,third_trimester_arm_1,tt_date,Today's date,2025-11-30 then 2025-11-16,Date order,birth_date is before tt_date
-1088,birth_arm_1,birth_weight_g,Birth weight (grams),34500,Out of range,Allowed range 300 to 6000
-1093,enrolment_arm_1,parity,Number of previous births at 20 weeks or more,,Missing required field,Required field is blank
-1147,enrolment_arm_1,parity,Number of previous births at 20 weeks or more,,Missing required field,Required field is blank
-1162,third_trimester_arm_1,gdm,Have you been diagnosed with gestational diabetes in this pregnancy?,,Missing required field,Required field is blank
-1163,birth_arm_1,ga_birth_weeks,Gestational age at birth (weeks),46,Implausible gestational age,Gestational age at birth outside 22 to 44 weeks; check the LMP and birth dates
-1173,birth_arm_1,birth_date,Date of birth,2025-05-26 then 2025-05-16,Date order,birth_date is before enrol_date
-1173,birth_arm_1,ga_birth_weeks,Gestational age at birth (weeks),16.8,Implausible gestational age,Gestational age at birth outside 22 to 44 weeks; check the LMP and birth dates
-1173,third_trimester_arm_1,tt_date,Today's date,2025-08-03 then 2025-05-16,Date order,birth_date is before tt_date
-1185,enrolment_arm_1,age,Age at enrolment (years),52,Out of range,Allowed range 15 to 50
-1237,birth_arm_1,ga_birth_weeks,Gestational age at birth (weeks),46,Implausible gestational age,Gestational age at birth outside 22 to 44 weeks; check the LMP and birth dates
-1256,enrolment_arm_1,cigs_per_day,Cigarettes per day on average,5,Branching logic violation,Has a value but should be hidden (shown only if [smoking] = '2')
-1262,third_trimester_arm_1,bp_sys,Most recent systolic blood pressure (mmHg),260,Out of range,Allowed range 70 to 200
-1268,enrolment_arm_1,height_cm,Height (cm),16.4,Out of range,Allowed range 130 to 200
-1290,enrolment_arm_1,parity,Number of previous births at 20 weeks or more,,Missing required field,Required field is blank
-1301,enrolment_arm_1,record_id,Record ID,1301,Possible duplicate,"Same age, LMP date, height, and weight as record 1218"
+record_id,field,field_label,value,check,detail
+44495,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+47135,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+165661,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+182808,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+190938,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+244726,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+353501,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+353736,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+364399,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+371438,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+393039,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+406971,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+417409,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+425679,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+619166,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+635268,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+664976,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+667303,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+673312,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+692361,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+697348,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+729993,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+731743,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+767153,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+805486,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+813287,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+837480,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+840527,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+870006,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+895528,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+932269,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"
+976210,hwtdgisw,"BMI classification for adults (self-reported) - intl standard - (D, G)",,Missing required field,"Blank, but the question should have been shown"

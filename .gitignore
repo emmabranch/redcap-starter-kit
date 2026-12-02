@@ -15,3 +15,9 @@ report/.quarto/
 # macOS
 .DS_Store
 **/*.quarto_ipynb
+
+# CCHS public use microdata files (Statistics Canada): too large for GitHub.
+# Download them as described in the README and unzip into data/raw/cchs/
+data/raw/cchs/
+data/raw/cchs_redcap_import.csv
+data/processed/

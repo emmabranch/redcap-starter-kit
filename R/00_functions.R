@@ -1,7 +1,7 @@
 # =============================================================================
 # 00_functions.R
-# Helper functions shared by the Coastal Beginnings scripts.
-# Other scripts load this with: source(here("R", "00_functions.R"))
+# Helper functions shared by the pipeline scripts.
+# Other scripts load this with: source(here::here("R", "00_functions.R"))
 # =============================================================================
 
 library(tidyverse)
@@ -49,11 +49,13 @@ field_choices <- function(dict_row) {
 # --- REDCap logic ------------------------------------------------------------
 
 # Translate simple REDCap branching logic into an R expression, for example
-# "[smoking] = '2'" becomes "smoking == '2'". Handles =, <>, and, or, and
-# comparisons of single-event fields, which covers this project. Comparisons
-# are made on text, the way REDCap stores values.
+# "[dorhc] = '1'" becomes "dorhc == '1'". Handles =, <>, numeric < and >,
+# and, or, and brackets. Equality is compared on text, the way REDCap stores
+# values; < and > compare numbers.
 redcap_logic_to_r <- function(logic) {
   logic |>
+    str_replace_all("\\[([a-z0-9_]+)\\]\\s*([<>])\\s*(-?[0-9.]+)",
+                    "as.numeric(\\1) \\2 \\3") |>
     str_replace_all("\\[([a-z0-9_]+)\\]", "\\1") |>
     str_replace_all("<>", "!=") |>
     str_replace_all("(?<![<>!=])=(?!=)", "==") |>
@@ -63,11 +65,12 @@ redcap_logic_to_r <- function(logic) {
 
 # --- Getting the data --------------------------------------------------------
 
-# Returns a list with the raw export (all text), the dictionary, and the
-# event-to-instrument mapping. Uses the REDCap API when REDCAP_URI and
-# REDCAP_TOKEN are set (for example in a .Renviron file), and the local
-# synthetic export otherwise.
-get_redcap_data <- function() {
+# Returns a list with the raw export (all text) and the dictionary. Uses the
+# REDCap API when REDCAP_URI and REDCAP_TOKEN are set (for example in a
+# .Renviron file), and the local REDCap-format import file otherwise.
+get_redcap_data <- function(
+    local_data = here("data", "raw", "cchs_redcap_import.csv"),
+    local_dict = here("data-dictionary", "cchs_2022_data_dictionary.csv")) {
   uri   <- Sys.getenv("REDCAP_URI")
   token <- Sys.getenv("REDCAP_TOKEN")
 
@@ -76,23 +79,14 @@ get_redcap_data <- function() {
     data <- REDCapR::redcap_read(redcap_uri = uri, token = token)$data
     dict <- REDCapR::redcap_metadata_read(redcap_uri = uri, token = token)$data |>
       mutate(across(everything(), as.character))
-    mapping <- REDCapR::redcap_event_instruments(redcap_uri = uri, token = token)$data
     source <- "REDCap API"
   } else {
-    message("No REDCap credentials found: using the local synthetic export")
-    data <- read_csv(here("data", "raw", "coastal_beginnings_export.csv"),
-                     col_types = cols(.default = col_character()))
-    dict <- read_dictionary_csv(here("data-dictionary",
-                                     "coastal_beginnings_data_dictionary.csv"))
-    mapping <- read_csv(here("data-dictionary", "instrument_event_mapping.csv"),
-                        col_types = cols(.default = col_character()))
-    source <- "local synthetic export"
+    message("No REDCap credentials found: using the local REDCap-format file")
+    data <- read_csv(local_data, col_types = cols(.default = col_character()))
+    dict <- read_dictionary_csv(local_dict)
+    source <- "local REDCap-format file"
   }
 
-  list(
-    data    = mutate(data, across(everything(), as.character)),
-    dict    = dict,
-    mapping = mutate(mapping, across(everything(), as.character)),
-    source  = source
-  )
+  list(data = mutate(data, across(everything(), as.character)),
+       dict = dict, source = source)
 }
