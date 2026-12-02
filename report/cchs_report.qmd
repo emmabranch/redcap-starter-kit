@@ -130,7 +130,7 @@ ggplot(hsda, aes(estimate, group)) +
 top <- slice_max(an$by_hsda, estimate, n = 1)
 ```
 
-The share varies across the province. It was highest in `r top$group` (`r pct(top$estimate)`, 95% CI `r ci(top$low, top$high)`). Each area is based on a few hundred respondents, so the confidence intervals are wide, and areas whose intervals overlap may not differ.
+The share varies across the province. It was highest in `r top$group` (`r pct(top$estimate)`, 95% CI `r ci(top$low, top$high)`). Each area is based on a few hundred respondents, so the confidence intervals are wide. Overlapping intervals do not by themselves show whether two areas differ, and differences between areas were not formally tested.
 
 ## Who is less likely to have a regular provider
 
@@ -176,7 +176,7 @@ n_sig <- sum(mo$significant == "Interval excludes 1")
 - **Age** had the strongest association: adults aged 18 to 34 had about `r round(or("18 to 34")$odds_ratio, 1)` times the odds of having no regular provider as people aged 65 and older.
 - **Sex:** women had lower odds than men (odds ratio `r sprintf("%.2f", or("Female")$odds_ratio)`).
 - **Income:** households under $60,000 had about twice the odds of households with $80,000 or more.
-- **Immigrant status** showed no clear difference once age, sex, and income were taken into account (odds ratio `r sprintf("%.2f", or("Immigrant")$odds_ratio)`, 95% CI `r sprintf("%.2f to %.2f", or("Immigrant")$low, or("Immigrant")$high)`).
+- **Immigrant status** was not significantly associated with having no regular provider once age, sex, and income were taken into account (odds ratio `r sprintf("%.2f", or("Immigrant")$odds_ratio)`, 95% CI `r sprintf("%.2f to %.2f", or("Immigrant")$low, or("Immigrant")$high)`).
 
 ## Related measures
 

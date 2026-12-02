@@ -39,7 +39,7 @@
     "href": "summary.html#map",
     "title": "No regular health care provider in BC",
     "section": "Map",
-    "text": "Map\nClick an area to see its estimate and the range it’s likely to fall in."
+    "text": "Map\nClick an area to see its estimate and 95% confidence interval."
   },
   {
     "objectID": "summary.html#all-areas",
@@ -53,7 +53,7 @@
     "href": "summary.html#reading-these-numbers",
     "title": "No regular health care provider in BC",
     "section": "Reading these numbers",
-    "text": "Reading these numbers\n\nThey’re survey estimates. Each area’s figure comes from a few hundred people, so the confidence interval shows the range the true value is likely to fall in. Where two areas’ intervals overlap, they may not really differ.\nThey describe 2022. BC’s approach to primary care has changed since then, so current figures may differ.\n“Regular health care provider” means a family doctor, nurse practitioner, specialist, or other provider someone regularly consults. People were asked: “Which of the following health care providers do you regularly consult with?”\nThe survey doesn’t include people living on reserves, so these figures don’t describe First Nations communities on reserve.\n\nThe full report has the methods, confidence intervals for every group, and the adjusted model.\nAdapted from Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product. Boundaries: BC Ministry of Health, Community Health Service Area boundaries, BC Data Catalogue (Open Government Licence – British Columbia)."
+    "text": "Reading these numbers\n\nThey’re survey estimates. Each area’s figure comes from a few hundred people, so its 95% confidence interval can be wide. Overlapping intervals don’t by themselves show whether two areas differ, and differences between areas weren’t formally tested.\nThey describe 2022. BC’s approach to primary care has changed since then, so current figures may differ.\n“Regular health care provider” means a family doctor, nurse practitioner, specialist, or other provider someone regularly consults. People were asked: “Which of the following health care providers do you regularly consult with?”\nThe survey doesn’t include people living on reserves, so these figures don’t describe First Nations communities on reserve.\n\nThe full report has the methods, confidence intervals for every group, and the adjusted model.\nAdapted from Statistics Canada, Canadian Community Health Survey, 2022, Public Use Microdata File. This does not constitute an endorsement by Statistics Canada of this product. Boundaries: BC Ministry of Health, Community Health Service Area boundaries, BC Data Catalogue (Open Government Licence – British Columbia)."
   },
   {
     "objectID": "index.html",

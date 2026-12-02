@@ -31,7 +31,7 @@ one_in <- function(x) paste("about 1 in", round(100 / x))
 
 ## Map
 
-Click an area to see its estimate and the range it's likely to fall in.
+Click an area to see its estimate and 95% confidence interval.
 
 ```{r}
 #| label: map
@@ -67,7 +67,7 @@ an$by_hsda |>
 
 ## Reading these numbers
 
-- **They're survey estimates.** Each area's figure comes from a few hundred people, so the confidence interval shows the range the true value is likely to fall in. Where two areas' intervals overlap, they may not really differ.
+- **They're survey estimates.** Each area's figure comes from a few hundred people, so its 95% confidence interval can be wide. Overlapping intervals don't by themselves show whether two areas differ, and differences between areas weren't formally tested.
 - **They describe 2022.** BC's approach to primary care has changed since then, so current figures may differ.
 - **"Regular health care provider"** means a family doctor, nurse practitioner, specialist, or other provider someone regularly consults. People were asked: "Which of the following health care providers do you regularly consult with?"
 - **The survey doesn't include people living on reserves,** so these figures don't describe First Nations communities on reserve.
