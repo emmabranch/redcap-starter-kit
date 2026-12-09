@@ -99,4 +99,4 @@ Estimates by province, by BC health service delivery area, and by age, sex, inco
 - **[Summary and map](summary.qmd):** the findings in plain language, with an interactive map of BC's health service delivery areas.
 - **[How it works](how-it-works.qmd):** the pipeline, the quality checks, and how to use it with your own REDCap project.
 - **[Report](report/index.html):** the full analysis the kit produces from the CCHS.
-- **[About the data](about.qmd):** where the data come from, the licences, and who made this.
+- **[About](about.qmd):** where the data come from, the licences, and who made this.

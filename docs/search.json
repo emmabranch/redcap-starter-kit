@@ -81,7 +81,7 @@
     "href": "index.html#whats-here",
     "title": "REDCap starter kit. From raw survey file to a finding.",
     "section": "What’s here",
-    "text": "What’s here\n\nSummary and map: the findings in plain language, with an interactive map of BC’s health service delivery areas.\nHow it works: the pipeline, the quality checks, and how to use it with your own REDCap project.\nReport: the full analysis the kit produces from the CCHS.\nAbout the data: where the data come from, the licences, and who made this."
+    "text": "What’s here\n\nSummary and map: the findings in plain language, with an interactive map of BC’s health service delivery areas.\nHow it works: the pipeline, the quality checks, and how to use it with your own REDCap project.\nReport: the full analysis the kit produces from the CCHS.\nAbout: where the data come from, the licences, and who made this."
   },
   {
     "objectID": "how-it-works.html",

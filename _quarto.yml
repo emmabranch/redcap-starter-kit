@@ -32,7 +32,7 @@ website:
       - href: report/index.html
         text: Report
       - href: about.qmd
-        text: About the data
+        text: About
     right:
       - icon: github
         href: https://github.com/emmabranch/redcap-starter-kit
