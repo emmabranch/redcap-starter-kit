@@ -18,7 +18,7 @@ n_bmi <- sum(readRDS(here("data", "processed", "qc_issues.rds"))$field == "hwtdg
 | Build the REDCap project | `tools/build_cchs_dictionary.py` | Turns Statistics Canada's codebook into a REDCap data dictionary (a one-off helper, in Python) |
 | Prepare the data | `R/01_prepare_cchs.R` | Converts the survey file into a REDCap import file, blanking "valid skip" codes |
 | Pull and clean | `R/02_pull_and_clean.R` | Pulls from the REDCap API (or the local file), then types and labels every field from the dictionary |
-| Quality checks | `R/03_quality_checks.R` | Runs the checks below and summarises item non-response |
+| Quality checks | `R/03_quality_checks.R` | Runs the checks below and summarizes item non-response |
 | Analysis | `R/04_analysis.R` | Weighted estimates, bootstrap confidence intervals, release rules, and an adjusted model |
 | Report | `report/cchs_report.qmd` | A single self-contained file that can be emailed or opened offline |
 

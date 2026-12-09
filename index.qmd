@@ -1,6 +1,6 @@
 ---
 pagetitle: "REDCap starter kit"
-description: "A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project, pull and clean the data using the data dictionary, run quality checks, analyse it properly, and produce a report."
+description: "A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project, pull and clean the data using the data dictionary, run quality checks, analyze it properly, and produce a report."
 ---
 
 ```{r}
@@ -76,8 +76,8 @@ cat(sprintf('<div class="stat-row lift">
 2. **Converts the survey file** into a REDCap import file, ready to load into a project.
 3. **Pulls the data** from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from the local file when no credentials are set.
 4. **Cleans it using the data dictionary.** Field types and labels come from the dictionary, not hard-coded rules, so the same code works on other projects.
-5. **Runs quality checks**, also driven by the dictionary, and summarises item non-response.
-6. **Analyses it properly**, with survey weights, bootstrap confidence intervals, Statistics Canada's release rules, and an adjusted model.
+5. **Runs quality checks**, also driven by the dictionary, and summarizes item non-response.
+6. **Analyzes it properly**, with survey weights, bootstrap confidence intervals, Statistics Canada's release rules, and an adjusted model.
 7. **Renders a report** that can be emailed or opened offline.
 
 ## The report

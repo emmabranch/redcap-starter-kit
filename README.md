@@ -1,6 +1,6 @@
 # REDCap starter kit
 
-A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project from the survey's documentation, pull and clean the data using the data dictionary, run quality checks, analyse it with proper survey methods, and produce a report.
+A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project from the survey's documentation, pull and clean the data using the data dictionary, run quality checks, analyze it with proper survey methods, and produce a report.
 
 **Live site:** https://emmabranch.github.io/redcap-starter-kit/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
 
@@ -14,8 +14,8 @@ The example uses the **Canadian Community Health Survey (CCHS) 2022** public use
 2. **Converts the survey file into a REDCap import file** (`R/01_prepare_cchs.R`), blanking "valid skip" codes.
 3. **Pulls the data** from the REDCap API with [REDCapR](https://ouhscbbmc.github.io/REDCapR/), or from the local file when no credentials are set (`R/02_pull_and_clean.R`).
 4. **Cleans it using the data dictionary**: field types and labels come from the dictionary, so the same code works on other REDCap projects.
-5. **Runs four dictionary-driven quality checks** (invalid codes, out of range, missing required fields, branching logic violations) and summarises item non-response (`R/03_quality_checks.R`).
-6. **Analyses it with survey methods** (`R/04_analysis.R`): estimates weighted with the final weight, 95% confidence intervals from the 1,000 bootstrap weights, Statistics Canada's release rules for the 2022 CCHS (Table 10.1 of the user guide), and a weighted logistic regression for BC with bootstrap confidence intervals.
+5. **Runs four dictionary-driven quality checks** (invalid codes, out of range, missing required fields, branching logic violations) and summarizes item non-response (`R/03_quality_checks.R`).
+6. **Analyzes it with survey methods** (`R/04_analysis.R`): estimates weighted with the final weight, 95% confidence intervals from the 1,000 bootstrap weights, Statistics Canada's release rules for the 2022 CCHS (Table 10.1 of the user guide), and a weighted logistic regression for BC with bootstrap confidence intervals.
 7. **Renders a Quarto report** (`report/cchs_report.qmd`) and a plain-language summary page with an interactive map of BC's health service delivery areas (`summary.qmd`).
 
 ## Results in brief

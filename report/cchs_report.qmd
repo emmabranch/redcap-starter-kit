@@ -85,6 +85,7 @@ cat('<div class="tiles">',
 ## By province
 
 ```{r province}
+#| fig-alt: "Dot chart of the percentage of people aged 12 and older with no regular health care provider in 2022, by province, with 95% confidence intervals. BC and Canada are highlighted."
 #| fig-height: 4.6
 prov <- an$by_province |>
   filter(code != "60") |>
@@ -116,6 +117,7 @@ In 2022, `r pct(bc$estimate)` of British Columbians aged 12 and older had no reg
 ## By health service delivery area
 
 ```{r hsda}
+#| fig-alt: "Dot chart of the percentage of people with no regular health care provider in 2022, by BC health service delivery area, with 95% confidence intervals."
 #| fig-height: 5.2
 hsda <- an$by_hsda |> mutate(group = fct_reorder(group, estimate))
 ggplot(hsda, aes(estimate, group)) +
@@ -152,6 +154,7 @@ an$by_who |>
 Age, sex, income, and immigrant status are related to each other, so the table above can't separate them. A logistic regression estimates each one while allowing for the others (`r format(an$model_n, big.mark = ",")` BC respondents with complete information).
 
 ```{r model}
+#| fig-alt: "Forest plot of adjusted odds ratios, with 95% confidence intervals, for having no regular health care provider, by age, sex, income, and immigrant status. A line marks an odds ratio of 1."
 #| fig-height: 4.2
 mo <- an$model_or |>
   mutate(term = fct_rev(fct_inorder(term)),
