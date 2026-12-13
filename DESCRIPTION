@@ -1,0 +1,27 @@
+Type: Project
+Package: redcapstarterkit
+Title: REDCap starter kit
+Version: 1.0.0
+Description: Packages needed to render the site. Used by the monthly build
+    check in .github/workflows/monthly-check.yml. The data pipeline scripts
+    in R/ may need more, and are run by hand.
+License: file LICENSE
+Imports:
+    REDCapR,
+    bcdata,
+    dplyr,
+    ggplot2,
+    glue,
+    gt,
+    here,
+    knitr,
+    leaflet,
+    plotly,
+    ragg,
+    readr,
+    rlang,
+    rmarkdown,
+    scales,
+    sf,
+    systemfonts,
+    tidyverse

@@ -21,3 +21,6 @@ report/.quarto/
 data/raw/cchs/
 data/raw/cchs_redcap_import.csv
 data/processed/
+
+# Local copy of the monthly build check output
+_check/

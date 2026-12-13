@@ -1,5 +1,7 @@
 # REDCap starter kit
 
+[![Monthly build check](https://github.com/emmabranch/redcap-starter-kit/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/redcap-starter-kit/actions/workflows/monthly-check.yml)
+
 A reusable REDCap pipeline, shown from start to finish on real survey data: build the REDCap project from the survey's documentation, pull and clean the data using the data dictionary, run quality checks, analyze it with proper survey methods, and produce a report.
 
 **Live site:** https://emmabranch.github.io/redcap-starter-kit/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)
